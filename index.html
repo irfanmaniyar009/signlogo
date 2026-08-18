@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Signature Design</title>
+  <style>
+    :root {
+      --bg: #0f0b08;
+      --panel: #1d1812;
+      --panel-soft: rgba(255, 255, 255, 0.06);
+      --text: #f4ecd8;
+      --muted: #c5b694;
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: #d49c36;
+      --accent-soft: rgba(212, 156, 54, 0.14);
+      --radius: 28px;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, rgba(212, 156, 54, 0.2), transparent 25%),
+        linear-gradient(180deg, #120d09 0%, #090604 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1180px;
+      margin: 0 auto 32px;
+      padding: 18px 20px;
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .hero-copy {
+      padding: 32px 32px 28px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy p.section-label {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.32em;
+      font-size: 0.75rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.5rem, 4vw, 4.6rem);
+      line-height: 0.95;
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .hero-copy .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .hero-copy .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .button-primary,
+    .button-secondary {
+      padding: 16px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .button-primary {
+      background: linear-gradient(140deg, #dfb946 0%, #b88328 100%);
+      color: #0f0b08;
+    }
+
+    .button-secondary {
+      border: 1px solid rgba(212, 156, 54, 0.35);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent);
+    }
+
+    .hero-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 30%);
+      pointer-events: none;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 560px;
+    }
+
+    .hero-visual .hero-card {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      right: 28px;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(15, 11, 8, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-visual .hero-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+    }
+
+    .hero-visual .hero-card p {
+      color: #d5c9aa;
+      margin: 0;
+    }
+
+    .plans,
+    .stamp-highlight {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .plan-card {
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan-card.best {
+      border-color: rgba(212, 156, 54, 0.45);
+    }
+
+    .plan-card.best::before {
+      content: "Best Value";
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      color: #0f0b08;
+      background: #d49c36;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .plan-card h3 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+
+    .plan-card .plan-price {
+      font-size: clamp(2.2rem, 3vw, 3rem);
+      margin: 12px 0;
+      letter-spacing: 0.04em;
+    }
+
+    .plan-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .plan-card li {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .plan-card li::before {
+      content: "\2713";
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .guarantee {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .feature-list {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 18px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .feature-item strong {
+      display: inline-flex;
+      min-width: 64px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 12px;
+      background: rgba(212, 156, 54, 0.12);
+      color: var(--accent);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .feature-item div {
+      color: var(--text);
+    }
+
+    .feature-item span {
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    .offer-banner {
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .offer-banner .label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .offer-banner h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .icons {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      margin: 32px 0 0;
+    }
+
+    .icon-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .icon-card strong {
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .contact-panel {
+      margin-top: 40px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel h2 {
+      margin-bottom: 14px;
+      font-size: 1.7rem;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-panel a {
+      display: inline-flex;
+      padding: 16px 24px;
+      border-radius: 999px;
+      background: linear-gradient(140deg, #dfb946 0%, #b88328 100%);
+      color: #0f0b08;
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 24px 28px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      box-shadow: var(--shadow);
+      max-width: 1180px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .plans,
+      .guarantee {
+        grid-template-columns: 1fr;
+      }
+
+      .icons {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-copy h1 {
+        font-size: 2.4rem;
+      }
+
+      .icons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand">Unique Signature Design</a>
+    <div class="badge">5+ years of experience</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="section-label">Professional</p>
+        <h1>Unique signature design for your identity</h1>
+        <p class="subtitle">Elegant signature logos, digital signatures, stamp-ready signatures, and personalized branding designed by a pro calligrapher.</p>
+        <div class="buttons">
+          <a class="button-primary" href="#orders">Order Now</a>
+          <a class="button-secondary" href="#plans">View Plans</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1523293832650-8abc4e0eeb1b?auto=format&fit=crop&w=1200&q=80" alt="Premium signature design sample">
+        <div class="hero-card">
+          <h2>Digital signature for cards, logos, stamps & email.</h2>
+          <p>Designed once, use it again and again for business cards, documents, stamps, and online branding.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="plans">
+      <article class="plan-card">
+        <h3>Basic Plan</h3>
+        <p>4 designs • 2 revisions • 1 work sheet</p>
+        <div class="plan-price">₹399</div>
+        <ul>
+          <li>Professional signature concepts</li>
+          <li>2 revision rounds</li>
+          <li>Practice worksheet included</li>
+          <li>Ready for print & digital use</li>
+        </ul>
+      </article>
+
+      <article class="plan-card best">
+        <h3>Pro Plan</h3>
+        <p>6–8 designs • unlimited revisions • transparent file</p>
+        <div class="plan-price">₹799</div>
+        <ul>
+          <li>More signature variations</li>
+          <li>Unlimited revisions until satisfied</li>
+          <li>Transparent file for e-sign</li>
+          <li>Digital signature ready for cards & stamps</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="stamp-highlight">
+      <article class="plan-card">
+        <h3>Signature Stamp Pen</h3>
+        <p>Portable stamp pen with a custom signature imprint for documents, certificates, and quick signing.</p>
+        <div class="plan-price">Stamp ready</div>
+        <img src="https://images.unsplash.com/photo-1513829596324-4bb280c8ef74?auto=format&fit=crop&w=1200&q=80" alt="Signature stamp pen" style="border-radius: 22px; width: 100%; margin-top: 20px;">
+        <ul>
+          <li>Precision signature stamp included</li>
+          <li>Compact pen-style design</li>
+          <li>Works with custom signature artwork</li>
+          <li>Perfect for professionals and clinics</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="guarantee">
+      <div class="offer-banner">
+        <div class="label">100% Money Back Guarantee</div>
+        <h2>Get a full refund if you don’t love the designs.</h2>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div>Designed by pro calligrapher</div>
+            <span>With 5+ years of experience.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div>Practice sheet ready in 30 minutes</div>
+            <span>Master your signature with ease.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div>Digital signature for cards, logo, stamp, email</div>
+            <span>Professional assets delivered digitally.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div>Unlimited follow-up designs</div>
+            <span>Still refining until you are completely satisfied.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div>Lifetime signature investment</div>
+            <span>Use your signature forever after one professional design.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="icons">
+      <div class="icon-card">
+        <strong>Daily documents sign</strong>
+        <span>Use your signature on certificates and legal papers.</span>
+      </div>
+      <div class="icon-card">
+        <strong>Logo making</strong>
+        <span>Add a signature mark to business branding.</span>
+      </div>
+      <div class="icon-card">
+        <strong>Stamp making</strong>
+        <span>Perfect signature files for custom stamps and seals.</span>
+      </div>
+      <div class="icon-card">
+        <strong>Business card making</strong>
+        <span>Ready-to-print signature for cards and stationery.</span>
+      </div>
+      <div class="icon-card">
+        <strong>Professional identity</strong>
+        <span>Build credibility with a premium custom signature.</span>
+      </div>
+    </section>
+
+    <section class="contact-panel" id="orders">
+      <h2>Order your signature design today</h2>
+      <p>Send your name and preferred style, and receive polished signature options with a guarantee you’ll love.</p>
+      <a href="mailto:contact@signaturedesign.com">Email Us to Order</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Refund Policy</a>
+        <a href="#">Contact Information</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.tiktok.com">TikTok</a>
+        <a href="https://www.youtube.com">YouTube</a>
+        <a href="https://x.com">X</a>
+        <a href="https://www.pinterest.com">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
