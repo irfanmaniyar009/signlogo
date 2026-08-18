@@ -7,7 +7,7 @@
   <meta name="description" content="Handcrafted professional signature designs and custom signature pen stamps. Master your signature for documents, business cards, seals, and digital branding.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #0c0906;
@@ -23,6 +23,7 @@
       --accent: #d49c36;
       --accent-light: #f5c866;
       --accent-gradient: linear-gradient(135deg, #f0c563 0%, #d49c36 50%, #a4701e 100%);
+      --whatsapp: #25D366;
       --radius-sm: 12px;
       --radius-md: 20px;
       --radius-lg: 28px;
@@ -72,7 +73,7 @@
       max-width: 1200px;
       margin: 16px auto 36px;
       padding: 14px 28px;
-      background: rgba(21, 16, 10, 0.85);
+      background: rgba(21, 16, 10, 0.88);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
@@ -114,7 +115,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       list-style: none;
     }
 
@@ -129,16 +130,11 @@
       color: var(--accent-light);
     }
 
-    .nav-cta {
-      padding: 10px 22px !important;
-      font-size: 0.85rem !important;
-    }
-
     /* BUTTONS */
     .button-primary,
     .button-secondary,
     .button-whatsapp {
-      padding: 15px 28px;
+      padding: 14px 28px;
       border-radius: 999px;
       font-weight: 700;
       font-size: 0.9rem;
@@ -180,15 +176,21 @@
     }
 
     .button-whatsapp {
-      background: #25D366;
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+      background: linear-gradient(135deg, #25D366 0%, #1da851 100%);
+      color: #ffffff !important;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+      font-weight: 700;
     }
 
     .button-whatsapp:hover {
-      background: #20bd5a;
+      background: linear-gradient(135deg, #2fe06f 0%, #20b85a 100%);
       transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.4);
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.45);
+    }
+
+    .button-whatsapp svg {
+      flex-shrink: 0;
+      fill: currentColor;
     }
 
     /* MAIN CONTAINER */
@@ -321,10 +323,6 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .feature-chip svg {
-      color: var(--accent);
     }
 
     .hero-copy .buttons {
@@ -460,912 +458,6 @@
 
     .sample-img-container img {
       max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-      filter: contrast(1.1);
-      transition: transform 0.3s ease;
-    }
-
-    .sample-card:hover .sample-img-container img {
-      transform: scale(1.08);
-    }
-
-    .zoom-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(14, 10, 7, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .sample-card:hover .zoom-overlay {
-      opacity: 1;
-    }
-
-    .zoom-badge {
-      background: var(--accent-gradient);
-      color: #0c0906;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .sample-info {
-      padding: 16px 18px;
-      background: var(--panel-card);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .sample-name {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text-bright);
-    }
-
-    .sample-tag {
-      font-size: 0.72rem;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(212, 156, 54, 0.12);
-      color: var(--accent-light);
-      border: 1px solid rgba(212, 156, 54, 0.25);
-    }
-
-    /* PEN STAMP SHOWCASE SECTION */
-    .stamp-showcase-section {
-      margin-bottom: 84px;
-    }
-
-    .stamp-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1fr;
-      gap: 36px;
-      align-items: center;
-      background: linear-gradient(160deg, #18120c 0%, #110d08 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 40px;
-      box-shadow: var(--shadow);
-    }
-
-    .stamp-gallery-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stamp-main-view {
-      position: relative;
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      aspect-ratio: 4 / 3;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid rgba(212, 156, 54, 0.3);
-      cursor: pointer;
-    }
-
-    .stamp-main-view img {
-      max-height: 94%;
-      max-width: 94%;
-      object-fit: contain;
-      transition: all 0.3s ease;
-    }
-
-    .stamp-thumb-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-
-    .stamp-thumb {
-      background: #ffffff;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      overflow: hidden;
-      aspect-ratio: 1;
-      padding: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .stamp-thumb img {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-    }
-
-    .stamp-thumb:hover {
-      border-color: rgba(212, 156, 54, 0.6);
-      transform: translateY(-2px);
-    }
-
-    .stamp-thumb.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 12px rgba(212, 156, 54, 0.4);
-    }
-
-    .stamp-details h3 {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--text-bright);
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-
-    .stamp-details .price-badge {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--accent-light);
-      margin-bottom: 20px;
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .stamp-details .price-badge span {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .stamp-specs-list {
-      display: grid;
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-
-    .spec-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      font-size: 0.94rem;
-      color: var(--text);
-    }
-
-    .spec-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(212, 156, 54, 0.15);
-      border: 1px solid rgba(212, 156, 54, 0.3);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
-    .spec-item strong {
-      color: var(--text-bright);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    .spec-item span {
-      color: var(--muted);
-      font-size: 0.86rem;
-    }
-
-    .color-options-box {
-      margin-bottom: 28px;
-      padding: 16px;
-      border-radius: var(--radius-sm);
-      background: var(--panel-card);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .color-options-title {
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-      margin-bottom: 10px;
-      font-weight: 700;
-    }
-
-    .color-dots {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .color-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      font-size: 0.82rem;
-    }
-
-    .color-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-    }
-
-    /* HOW IT WORKS SECTION */
-    .how-it-works-section {
-      margin-bottom: 84px;
-    }
-
-    .process-banner-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow), var(--shadow-glow);
-      border: 2px solid var(--border);
-      margin-bottom: 36px;
-      cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease;
-    }
-
-    .process-banner-card:hover {
-      transform: scale(1.01);
-    }
-
-    .process-banner-card img {
-      width: 100%;
-      height: auto;
-      border-radius: var(--radius-md);
-      display: block;
-    }
-
-    .process-banner-hint {
-      position: absolute;
-      top: 36px;
-      right: 36px;
-      background: rgba(15, 11, 8, 0.85);
-      backdrop-filter: blur(8px);
-      border: 1px solid var(--border);
-      color: var(--accent-light);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
-
-    .step-card {
-      background: var(--panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 24px 20px;
-      position: relative;
-      transition: all 0.25s ease;
-    }
-
-    .step-card:hover {
-      border-color: var(--border);
-      transform: translateY(-4px);
-    }
-
-    .step-number {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--accent-gradient);
-      color: #0c0906;
-      font-weight: 800;
-      font-size: 1.1rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-    }
-
-    .step-title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-bright);
-      margin-bottom: 8px;
-    }
-
-    .step-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* VIDEO DEMO SECTION */
-    .video-section {
-      margin-bottom: 84px;
-    }
-
-    .video-container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #000;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow), var(--shadow-glow);
-      position: relative;
-    }
-
-    .video-container video {
-      width: 100%;
-      height: auto;
-      max-height: 540px;
-      display: block;
-      object-fit: cover;
-      background: #000;
-    }
-
-    /* WHATSAPP CUSTOMIZATION GUIDE */
-    .customization-guide {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 36px;
-      align-items: center;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      margin-bottom: 84px;
-    }
-
-    .guide-image-container {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 16px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .guide-image-container img {
-      border-radius: 12px;
-      width: 100%;
-    }
-
-    .guide-content h3 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text-bright);
-      margin-bottom: 16px;
-    }
-
-    .guide-content p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 20px;
-    }
-
-    .template-box {
-      background: var(--panel-card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-sm);
-      padding: 18px 20px;
-      font-family: monospace;
-      font-size: 0.92rem;
-      color: var(--accent-light);
-      margin-bottom: 24px;
-      line-height: 1.8;
-      position: relative;
-    }
-
-    .copy-template-btn {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      padding: 4px 12px;
-      border-radius: 6px;
-      background: rgba(212, 156, 54, 0.2);
-      border: 1px solid var(--accent);
-      color: #fff;
-      font-size: 0.76rem;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-    }
-
-    /* PLANS & PRICING */
-    .plans {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
-      margin-bottom: 84px;
-    }
-
-    .plan-card {
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-subtle);
-      background: linear-gradient(170deg, #19130d 0%, #110d08 100%);
-      padding: 36px 30px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.3s ease;
-    }
-
-    .plan-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--border);
-    }
-
-    .plan-card.best {
-      border-color: var(--accent);
-      background: linear-gradient(170deg, #241b12 0%, #17110a 100%);
-      box-shadow: var(--shadow), 0 0 32px rgba(212, 156, 54, 0.2);
-    }
-
-    .plan-badge {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      color: #0f0b08;
-      background: var(--accent-gradient);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .plan-card h3 {
-      margin-bottom: 8px;
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--text-bright);
-    }
-
-    .plan-subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-      min-height: 40px;
-    }
-
-    .plan-card .plan-price {
-      font-size: clamp(2.4rem, 3.5vw, 3.2rem);
-      font-weight: 900;
-      margin: 12px 0 24px;
-      color: var(--accent-light);
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-
-    .plan-price span {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .plan-card ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 32px;
-      display: grid;
-      gap: 14px;
-      flex-grow: 1;
-    }
-
-    .plan-card li {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      color: var(--text);
-      font-size: 0.94rem;
-    }
-
-    .plan-card li::before {
-      content: "✓";
-      color: var(--accent);
-      font-weight: 900;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* GUARANTEE & BENEFITS */
-    .guarantee-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
-      margin-bottom: 84px;
-    }
-
-    .offer-banner {
-      padding: 40px 36px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(145deg, #241b12 0%, #15100a 100%);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .offer-banner .label {
-      font-size: 0.82rem;
-      color: var(--accent);
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      font-weight: 800;
-    }
-
-    .offer-banner h2 {
-      margin: 0;
-      font-size: 2.1rem;
-      line-height: 1.25;
-      font-weight: 800;
-      color: var(--text-bright);
-    }
-
-    .offer-banner p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
-
-    .feature-list {
-      background: var(--panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 36px 32px;
-      box-shadow: var(--shadow);
-      display: grid;
-      gap: 20px;
-    }
-
-    .feature-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
-
-    .feature-item strong {
-      display: inline-flex;
-      min-width: 60px;
-      justify-content: center;
-      align-items: center;
-      border-radius: 10px;
-      background: rgba(212, 156, 54, 0.15);
-      border: 1px solid rgba(212, 156, 54, 0.3);
-      color: var(--accent-light);
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .feature-item .feat-text {
-      color: var(--text-bright);
-      font-weight: 600;
-      font-size: 0.98rem;
-    }
-
-    .feature-item span {
-      color: var(--muted);
-      display: block;
-      margin-top: 2px;
-      font-size: 0.88rem;
-      font-weight: 400;
-    }
-
-    /* USE CASES ICONS */
-    .icons-section {
-      margin-bottom: 84px;
-    }
-
-    .icons-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
-    }
-
-    .icon-card {
-      background: var(--panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 24px 18px;
-      text-align: center;
-      font-size: 0.88rem;
-      color: var(--muted);
-      min-height: 140px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.25s ease;
-    }
-
-    .icon-card:hover {
-      border-color: var(--border);
-      transform: translateY(-4px);
-    }
-
-    .icon-glyph {
-      font-size: 1.8rem;
-      margin-bottom: 4px;
-    }
-
-    .icon-card strong {
-      color: var(--text-bright);
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    /* CONTACT / ORDER BANNER */
-    .contact-panel {
-      margin-bottom: 60px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at top right, rgba(212, 156, 54, 0.2), transparent 50%),
-                  linear-gradient(160deg, #221810 0%, #140e08 100%);
-      padding: 50px 40px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
-    .contact-panel h2 {
-      margin-bottom: 14px;
-      font-size: clamp(2rem, 3.2vw, 2.6rem);
-      font-weight: 800;
-      color: var(--text-bright);
-    }
-
-    .contact-panel p {
-      color: var(--muted);
-      margin-bottom: 28px;
-      max-width: 650px;
-      margin-left: auto;
-      margin-right: auto;
-      font-size: 1.05rem;
-    }
-
-    .contact-actions {
-      display: flex;
-      gap: 18px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* MODAL & LIGHTBOX */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      z-index: 9999;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-      opacity: 1;
-    }
-
-    .modal-box {
-      max-width: 780px;
-      width: 100%;
-      background: #19130d;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px;
-      position: relative;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-close-btn {
-      position: absolute;
-      top: 20px;
-      right: 20px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border-subtle);
-      color: #fff;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-    }
-
-    .modal-close-btn:hover {
-      background: rgba(212, 156, 54, 0.3);
-    }
-
-    .lightbox-image {
-      max-width: 100%;
-      max-height: 75vh;
-      object-fit: contain;
-      margin: 0 auto;
-      display: block;
-      border-radius: 12px;
-    }
-
-    .lightbox-caption {
-      text-align: center;
-      margin-top: 18px;
-      color: var(--accent-light);
-      font-weight: 600;
-      font-size: 1.05rem;
-    }
-
-    /* FORM STYLES */
-    .order-form-grid {
-      display: grid;
-      gap: 16px;
-      margin-top: 20px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .form-control {
-      padding: 12px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(10, 7, 5, 0.7);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 10px rgba(212, 156, 54, 0.3);
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    /* FOOTER */
-    footer {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 32px 36px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-subtle);
-      background: rgba(17, 13, 8, 0.8);
-      box-shadow: var(--shadow);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 22px;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--accent-light);
-    }
-
-    /* RESPONSIVE DESIGN */
-    @media (max-width: 1024px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      .stamp-grid {
-        grid-template-columns: 1fr;
-      }
-      .customization-guide {
-        grid-template-columns: 1fr;
-      }
-      .plans {
-        grid-template-columns: 1fr;
-      }
-      .guarantee-section {
-        grid-template-columns: 1fr;
-      }
-      .icons-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 768px) {
-      body {
-        padding: 0 14px 28px;
-      }
-      header {
-        border-radius: var(--radius-md);
-        flex-direction: column;
-        gap: 14px;
-        padding: 16px 20px;
-      }
-      .nav-links {
-        gap: 14px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-      .hero-copy {
-        padding: 28px 22px;
-      }
-      .hero-copy h1 {
-        font-size: 2.2rem;
-      }
-      .form-row {
-        grid-template-columns: 1fr;
-      }
-      .icons-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .stamp-thumb-row {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .icons-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -1381,7 +473,12 @@
       <li><a href="#how-it-works">Process</a></li>
       <li><a href="#demo-video">Video Demo</a></li>
       <li><a href="#plans">Pricing</a></li>
-      <li><a href="#orders" class="button-primary nav-cta">Order Now</a></li>
+      <li>
+        <a href="#orders" class="button-whatsapp" style="padding:10px 20px; font-size:0.84rem;">
+          <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+          Order on WhatsApp
+        </a>
+      </li>
     </ul>
   </header>
 
@@ -1400,21 +497,24 @@
         
         <div class="hero-features-chips">
           <div class="feature-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
             Transparent Digital PNGs
           </div>
           <div class="feature-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
             Ready for Stamps & Cards
           </div>
           <div class="feature-chip">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
             30-Min Practice Worksheet
           </div>
         </div>
 
         <div class="buttons">
-          <a class="button-primary" href="#orders">Order Your Signature</a>
+          <a class="button-whatsapp" href="#orders">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+            Order on WhatsApp
+          </a>
           <a class="button-secondary" href="#gallery">View Design Samples</a>
         </div>
       </div>
@@ -1679,10 +779,11 @@
           </div>
 
           <div style="display:flex; gap:14px; flex-wrap:wrap;">
-            <a href="#orders" class="button-primary">Add Stamp Pen to Order</a>
-            <a href="https://wa.me/?text=Hi%2C%20I%20want%20to%20order%20the%20Custom%20Signature%20Stamp%20Pen" target="_blank" class="button-whatsapp">
-              WhatsApp Inquiry
+            <a href="https://wa.me/917019800919?text=Hi%2C%20I%20want%20to%20order%20the%20Custom%20Signature%20Stamp%20Pen" target="_blank" class="button-whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+              Order Stamp Pen on WhatsApp
             </a>
+            <a href="#orders" class="button-secondary" onclick="selectPlan('Stamp Pen Only (₹400)')">Customize Details</a>
           </div>
         </div>
       </div>
@@ -1707,7 +808,7 @@
         <div class="step-card">
           <div class="step-number">1</div>
           <div class="step-title">Payment Successful</div>
-          <div class="step-desc">Choose your package and complete the secure payment.</div>
+          <div class="step-desc">Choose your package and complete the payment on WhatsApp.</div>
         </div>
         <div class="step-card">
           <div class="step-number">2</div>
@@ -1722,7 +823,7 @@
         <div class="step-card">
           <div class="step-number">4</div>
           <div class="step-title">Share Samples</div>
-          <div class="step-desc">Receive high-res proof sheets directly via WhatsApp or email.</div>
+          <div class="step-desc">Receive high-res proof sheets directly via WhatsApp.</div>
         </div>
         <div class="step-card">
           <div class="step-number">5</div>
@@ -1768,7 +869,7 @@
       <div class="guide-content">
         <span class="section-tag">Ordering Guide</span>
         <h3>How To Customize Your Pen Stamp</h3>
-        <p>After placing your order, send us your text matter and color preferences in this simple format:</p>
+        <p>After connecting on WhatsApp, send us your text matter and color preferences in this simple format:</p>
 
         <div class="template-box" id="template-text">
 MATTER: DR. ALISON ANTONY
@@ -1780,8 +881,9 @@ STAMP COLOR: VIOLET / BLUE / BLACK
 
         <p style="font-size:0.88rem; color:var(--muted);">We will generate digital proofs for your approval before engraving and assembling your stamp.</p>
 
-        <a href="https://wa.me/?text=MATTER%3A%20Your%20Name%0APEN%20COLOR%3A%20Black%0ASTAMP%20COLOR%3A%20Blue" target="_blank" class="button-whatsapp">
-          Order via WhatsApp
+        <a href="https://wa.me/917019800919?text=MATTER%3A%20Your%20Name%0APEN%20COLOR%3A%20Black%0ASTAMP%20COLOR%3A%20Blue" target="_blank" class="button-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+          Send Format via WhatsApp
         </a>
       </div>
     </section>
@@ -1801,7 +903,7 @@ STAMP COLOR: VIOLET / BLUE / BLACK
             <li>3-Day turnaround time</li>
           </ul>
         </div>
-        <a class="button-secondary" href="#orders" onclick="selectPlan('Basic Plan (₹399)')">Select Basic</a>
+        <a class="button-secondary" href="#orders" onclick="selectPlan('Basic Plan (₹399)')">Order Basic on WhatsApp</a>
       </article>
 
       <article class="plan-card best">
@@ -1819,7 +921,10 @@ STAMP COLOR: VIOLET / BLUE / BLACK
             <li>Priority 48-hour delivery</li>
           </ul>
         </div>
-        <a class="button-primary" href="#orders" onclick="selectPlan('Pro Plan (₹799)')">Select Pro</a>
+        <a class="button-whatsapp" href="#orders" onclick="selectPlan('Pro Plan (₹799)')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+          Order Pro on WhatsApp
+        </a>
       </article>
 
       <article class="plan-card">
@@ -1835,7 +940,7 @@ STAMP COLOR: VIOLET / BLUE / BLACK
             <li>Free shipping across India</li>
           </ul>
         </div>
-        <a class="button-secondary" href="#orders" onclick="selectPlan('Stamp + Pro Combo (₹999)')">Select Combo</a>
+        <a class="button-secondary" href="#orders" onclick="selectPlan('Stamp + Pro Combo (₹999)')">Order Combo on WhatsApp</a>
       </article>
     </section>
 
@@ -1846,7 +951,10 @@ STAMP COLOR: VIOLET / BLUE / BLACK
         <h2>Love Your Signature Or Get a 100% Full Refund.</h2>
         <p>We work tirelessly with you until you are completely in love with your new signature. If we cannot create a design you adore, we will refund your money with no questions asked.</p>
         <div>
-          <a class="button-primary" href="#orders">Start Your Design Risk-Free</a>
+          <a class="button-whatsapp" href="#orders">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+            Start Risk-Free via WhatsApp
+          </a>
         </div>
       </div>
 
@@ -1925,32 +1033,33 @@ STAMP COLOR: VIOLET / BLUE / BLACK
       </div>
     </section>
 
-    <!-- ORDER FORM / CONTACT PANEL -->
+    <!-- ORDER VIA WHATSAPP SECTION -->
     <section class="contact-panel" id="orders">
-      <h2>Order Your Custom Signature Today</h2>
-      <p>Fill in your details below or connect directly on WhatsApp to get started immediately.</p>
+      <span class="section-tag" style="background:rgba(37,211,102,0.15); border-color:rgba(37,211,102,0.3); color:#25D366;">Instant WhatsApp Order</span>
+      <h2>Order Your Custom Signature on WhatsApp</h2>
+      <p>Enter your details below and click the button to chat with our design team directly on WhatsApp.</p>
       
-      <div style="max-width: 600px; margin: 0 auto; text-align: left;">
-        <form id="orderForm" onsubmit="handleOrderSubmit(event)">
+      <div class="order-card-wrapper">
+        <form id="orderForm" onsubmit="event.preventDefault(); orderViaWhatsAppDirect();">
           <div class="order-form-grid">
             <div class="form-row">
               <div class="form-group">
-                <label for="fullName">Full Name *</label>
-                <input type="text" id="fullName" class="form-control" placeholder="e.g. Dr. Alison Antony" required>
+                <label for="fullName">Your Full Name *</label>
+                <input type="text" id="fullName" class="form-control" placeholder="e.g. Dr. Alison Antony">
               </div>
               <div class="form-group">
-                <label for="phoneNum">Phone Number (WhatsApp) *</label>
-                <input type="tel" id="phoneNum" class="form-control" placeholder="+91 98765 43210" required>
+                <label for="phoneNum">Phone Number *</label>
+                <input type="tel" id="phoneNum" class="form-control" placeholder="e.g. 9876543210">
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label for="emailAddr">Email Address *</label>
-                <input type="email" id="emailAddr" class="form-control" placeholder="you@example.com" required>
+                <label for="emailAddr">Email ID *</label>
+                <input type="email" id="emailAddr" class="form-control" placeholder="e.g. name@example.com">
               </div>
               <div class="form-group">
-                <label for="planSelect">Selected Plan *</label>
+                <label for="planSelect">Selected Plan / Product *</label>
                 <select id="planSelect" class="form-control">
                   <option value="Pro Plan (₹799)">Pro Plan (₹799) - Most Popular</option>
                   <option value="Basic Plan (₹399)">Basic Plan (₹399)</option>
@@ -1961,23 +1070,25 @@ STAMP COLOR: VIOLET / BLUE / BLACK
             </div>
 
             <div class="form-group">
-              <label for="styleNotes">Style Preference or Specific Titles / Notes</label>
+              <label for="styleNotes">Notes / Style Preference (Optional)</label>
               <textarea id="styleNotes" class="form-control" rows="2" placeholder="e.g., Executive style, fast signing, include designation MBBS..."></textarea>
             </div>
 
-            <div style="display:flex; gap:16px; margin-top:10px; flex-wrap:wrap;">
-              <button type="submit" class="button-primary" style="flex:1;">Submit Order</button>
-              <button type="button" class="button-whatsapp" onclick="orderViaWhatsAppDirect()" style="flex:1;">
-                Order on WhatsApp
-              </button>
+            <!-- WhatsApp Order Link Button -->
+            <a id="whatsappOrderLink" 
+               href="https://wa.me/917019800919?text=name%2C%20email%20id%2C%20phone%20number%2C%20selected%20plan%20or%20product" 
+               target="_blank" 
+               class="whatsapp-order-btn" 
+               onclick="orderViaWhatsAppDirect(); return false;">
+              <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+              Order via WhatsApp (+91 7019800919)
+            </a>
+
+            <div class="order-note">
+              🔒 Direct WhatsApp chat • Instant proofing & previews • 100% Money-back guarantee
             </div>
           </div>
         </form>
-
-        <div id="orderSuccessMessage" style="display:none; margin-top:20px; padding:18px; border-radius:12px; background:rgba(37,211,102,0.15); border:1px solid #25D366; color:#b6f0b6; text-align:center;">
-          <strong>🎉 Order Submitted Successfully!</strong><br>
-          We will contact you via WhatsApp with your initial design concepts.
-        </div>
       </div>
     </section>
   </main>
@@ -1991,7 +1102,7 @@ STAMP COLOR: VIOLET / BLUE / BLACK
         <a href="#stamp-pen">Stamp Pen</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#plans">Plans</a>
-        <a href="#orders">Order Now</a>
+        <a href="https://wa.me/917019800919?text=name%2C%20email%20id%2C%20phone%20number%2C%20selected%20plan%20or%20product" target="_blank" style="color:#25D366; font-weight:700;">Order on WhatsApp</a>
       </div>
     </div>
   </footer>
@@ -2061,46 +1172,34 @@ STAMP COLOR: VIOLET / BLUE / BLACK
 
     // Copy customization template
     function copyTemplate() {
-      const text = "MATTER: DR. ALISON ANTONY\\nMBBS, REG. NO: 123456\\nPEN COLOR: BLACK BODY\\nSTAMP COLOR: VIOLET";
+      const text = "MATTER: DR. ALISON ANTONY\nMBBS, REG. NO: 123456\nPEN COLOR: BLACK BODY\nSTAMP COLOR: VIOLET";
       navigator.clipboard.writeText(text).then(() => {
         alert("Customization template copied to clipboard!");
       });
     }
 
-    // Form submit handler
-    function handleOrderSubmit(e) {
-      e.preventDefault();
-      const name = document.getElementById('fullName').value;
-      const phone = document.getElementById('phoneNum').value;
-      const email = document.getElementById('emailAddr').value;
-      const plan = document.getElementById('planSelect').value;
-      const notes = document.getElementById('styleNotes').value;
-
-      // Save order to localStorage
-      const orders = JSON.parse(localStorage.getItem('signature_orders') || '[]');
-      orders.push({
-        id: 'ORD' + Date.now(),
-        name,
-        phone,
-        email,
-        plan,
-        notes,
-        date: new Date().toISOString()
-      });
-      localStorage.setItem('signature_orders', JSON.stringify(orders));
-
-      // Display success
-      document.getElementById('orderForm').reset();
-      document.getElementById('orderSuccessMessage').style.display = 'block';
-    }
-
-    // WhatsApp direct order
+    // WhatsApp Direct Order Logic
     function orderViaWhatsAppDirect() {
-      const name = document.getElementById('fullName').value || 'Customer';
+      const name = document.getElementById('fullName').value.trim() || '';
+      const email = document.getElementById('emailAddr').value.trim() || '';
+      const phone = document.getElementById('phoneNum').value.trim() || '';
       const plan = document.getElementById('planSelect').value;
-      const notes = document.getElementById('styleNotes').value || 'None';
-      const msg = encodeURIComponent(`Hi! I'd like to order a signature design.\n\n*Name:* ${name}\n*Plan:* ${plan}\n*Notes:* ${notes}`);
-      window.open(`https://wa.me/?text=${msg}`, '_blank');
+      const notes = document.getElementById('styleNotes').value.trim();
+
+      let text = `name, email id, phone number, selected plan or product`;
+
+      if (name || email || phone || plan) {
+        text = `*Name:* ${name || 'N/A'}\n` +
+               `*Email ID:* ${email || 'N/A'}\n` +
+               `*Phone Number:* ${phone || 'N/A'}\n` +
+               `*Selected Plan / Product:* ${plan}`;
+        if (notes) {
+          text += `\n*Notes:* ${notes}`;
+        }
+      }
+
+      const whatsappUrl = `https://wa.me/917019800919?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, '_blank');
     }
   </script>
 </body>
