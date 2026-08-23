@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unique Signature Design & Custom Pen Stamps</title>
-  <meta name="description" content="Handcrafted professional signature designs and custom signature pen stamps. Master your signature for documents, business cards, seals, and digital branding.">
+  <title>SignLogo</title>
+  <meta name="description" content="Handcrafted professional signature designs and custom signature pen stamps. Master your signature for documents, business cards, seals, and personal branding.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -890,8 +890,8 @@
     /* PLANS & PRICING */
     .plans {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
       margin-bottom: 84px;
     }
 
@@ -1151,6 +1151,8 @@
 
     .order-card-wrapper {
       max-width: 640px;
+      width: 100%;
+      box-sizing: border-box;
       margin: 0 auto;
       text-align: left;
       background: rgba(15, 11, 8, 0.75);
@@ -1162,30 +1164,55 @@
 
     .order-form-grid {
       display: grid;
-      gap: 18px;
+      gap: 16px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
     }
 
     .form-group label {
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--muted);
+      word-break: break-word;
     }
 
     .form-control {
-      padding: 13px 16px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      padding: 13px 14px;
       border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: rgba(10, 7, 5, 0.85);
       color: #fff;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       transition: border-color 0.2s;
+    }
+
+    select.form-control {
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      cursor: pointer;
+      appearance: auto;
+      -webkit-appearance: auto;
+    }
+
+    select.form-control option {
+      background: #1c150e;
+      color: #ffffff;
+      padding: 8px;
+      white-space: normal;
     }
 
     .form-control:focus {
@@ -1197,29 +1224,33 @@
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
+      gap: 14px;
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .whatsapp-order-btn {
       width: 100%;
-      padding: 18px 28px;
-      font-size: 1.05rem;
+      box-sizing: border-box;
+      padding: 16px 24px;
+      font-size: 1rem;
       border-radius: 999px;
       background: linear-gradient(135deg, #25D366 0%, #159c47 100%);
       color: #ffffff;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       border: none;
       box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35);
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       margin-top: 8px;
       text-decoration: none;
+      text-align: center;
     }
 
     .whatsapp-order-btn:hover {
@@ -1229,32 +1260,37 @@
     }
 
     .whatsapp-order-btn svg {
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
+      flex-shrink: 0;
     }
 
     .order-note {
       text-align: center;
-      margin-top: 14px;
-      font-size: 0.82rem;
+      margin-top: 12px;
+      font-size: 0.8rem;
       color: var(--muted);
+      line-height: 1.4;
     }
 
     /* MODAL & LIGHTBOX */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(0, 0, 0, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 9999;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 16px;
+      box-sizing: border-box;
       opacity: 0;
       transition: opacity 0.25s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .modal-overlay.active {
@@ -1262,9 +1298,14 @@
       opacity: 1;
     }
 
+    #lightboxModal {
+      z-index: 10005;
+    }
+
     .modal-box {
       max-width: 780px;
       width: 100%;
+      box-sizing: border-box;
       background: #19130d;
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -1273,12 +1314,43 @@
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
       max-height: 90vh;
       overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .order-modal-box {
+      max-width: 600px;
+      width: 100%;
+      box-sizing: border-box;
+      background: linear-gradient(165deg, #1e1710 0%, #120e08 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      position: relative;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), var(--shadow-glow);
+      max-height: 90vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .portfolio-modal-box {
+      max-width: 1100px;
+      width: 100%;
+      box-sizing: border-box;
+      background: linear-gradient(165deg, #1c150e 0%, #100b07 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 42px 32px;
+      position: relative;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), var(--shadow-glow);
+      max-height: 88vh;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
     .modal-close-btn {
       position: absolute;
-      top: 20px;
-      right: 20px;
+      top: 18px;
+      right: 18px;
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -1291,6 +1363,7 @@
       align-items: center;
       justify-content: center;
       transition: background 0.2s;
+      z-index: 10;
     }
 
     .modal-close-btn:hover {
@@ -1317,6 +1390,8 @@
     /* FOOTER */
     footer {
       max-width: 1200px;
+      width: 100%;
+      box-sizing: border-box;
       margin: 0 auto;
       padding: 32px 36px;
       border-radius: var(--radius-lg);
@@ -1351,6 +1426,12 @@
     }
 
     /* RESPONSIVE DESIGN */
+    @media (max-width: 1100px) {
+      .plans {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 1024px) {
       .hero {
         grid-template-columns: 1fr;
@@ -1359,9 +1440,6 @@
         grid-template-columns: 1fr;
       }
       .customization-guide {
-        grid-template-columns: 1fr;
-      }
-      .plans {
         grid-template-columns: 1fr;
       }
       .guarantee-section {
@@ -1374,7 +1452,14 @@
 
     @media (max-width: 768px) {
       body {
-        padding: 0 14px 28px;
+        padding: 0 12px 24px;
+      }
+      .plans {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .plan-card {
+        padding: 28px 20px;
       }
       header {
         border-radius: var(--radius-md);
@@ -1383,18 +1468,19 @@
         padding: 16px 20px;
       }
       .nav-links {
-        gap: 14px;
+        gap: 12px;
         flex-wrap: wrap;
         justify-content: center;
       }
       .hero-copy {
-        padding: 28px 22px;
+        padding: 24px 18px;
       }
       .hero-copy h1 {
-        font-size: 2.2rem;
+        font-size: 1.95rem;
       }
       .form-row {
         grid-template-columns: 1fr;
+        gap: 12px;
       }
       .icons-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1402,11 +1488,60 @@
       .stamp-thumb-row {
         grid-template-columns: repeat(3, 1fr);
       }
+      .modal-overlay {
+        padding: 10px;
+        align-items: flex-start;
+        padding-top: 18px;
+        padding-bottom: 18px;
+      }
+      .order-modal-box {
+        padding: 24px 16px 20px;
+        border-radius: var(--radius-md);
+        max-height: 88vh;
+      }
+      .portfolio-modal-box {
+        padding: 28px 16px;
+        border-radius: var(--radius-md);
+        max-height: 88vh;
+      }
+      .modal-close-btn {
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        font-size: 1.1rem;
+      }
+      .form-control {
+        padding: 11px 12px;
+        font-size: 0.9rem;
+      }
+      .whatsapp-order-btn {
+        padding: 14px 18px;
+        font-size: 0.92rem;
+      }
     }
 
     @media (max-width: 480px) {
       .icons-grid {
         grid-template-columns: 1fr;
+      }
+      .hero-features-chips {
+        flex-direction: column;
+      }
+      .hero-badge-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .order-modal-box {
+        padding: 20px 14px 18px;
+      }
+      .order-modal-box .section-title {
+        font-size: 1.45rem !important;
+      }
+      .whatsapp-order-btn {
+        font-size: 0.86rem;
+        padding: 13px 14px;
+        letter-spacing: 0.02em;
       }
     }
   </style>
@@ -1417,16 +1552,16 @@
   <header>
     <div class="brand-group">
       <div class="brand-icon">✍</div>
-      <a href="#" class="brand">Unique Signature</a>
+      <a href="#" class="brand">welcome to signlogo</a>
     </div>
     <ul class="nav-links">
-      <li><a href="#gallery">Signatures</a></li>
+      <li><a href="#portfolio" onclick="openPortfolioModal(); return false;">Signature Portfolio</a></li>
       <li><a href="#stamp-pen">Stamp Pen</a></li>
       <li><a href="#how-it-works">Process</a></li>
       <li><a href="#demo-video">Video Demo</a></li>
       <li><a href="#plans">Pricing</a></li>
       <li>
-        <a href="#orders" class="button-whatsapp" style="padding:10px 20px; font-size:0.84rem;">
+        <a href="#orders" class="button-whatsapp" onclick="openOrderModal('Pro Plan (₹799)'); return false;" style="padding:10px 20px; font-size:0.84rem;">
           <svg width="16" height="16" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
           Order on WhatsApp
         </a>
@@ -1450,7 +1585,7 @@
         <div class="hero-features-chips">
           <div class="feature-chip">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-            Transparent Digital PNGs
+            Transparent PNGs
           </div>
           <div class="feature-chip">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--accent)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
@@ -1463,11 +1598,11 @@
         </div>
 
         <div class="buttons">
-          <a class="button-whatsapp" href="#orders">
+          <a class="button-whatsapp" href="#orders" onclick="openOrderModal('Pro Plan (₹799)'); return false;">
             <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
             Order on WhatsApp
           </a>
-          <a class="button-secondary" href="#gallery">View Design Samples</a>
+          <a class="button-secondary" href="#portfolio" onclick="openPortfolioModal(); return false;">Signature Portfolio</a>
         </div>
       </div>
 
@@ -1485,9 +1620,488 @@
       </div>
     </section>
 
-    <!-- SIGNATURE PORTFOLIO GALLERY -->
-    <section id="gallery" class="gallery-section">
+    <!-- SIGNATURE STAMP PEN SHOWCASE -->
+    <section id="stamp-pen" class="stamp-showcase-section">
       <div class="section-header">
+        <span class="section-tag">Physical Product</span>
+        <h2 class="section-title">2-in-1 Signature Stamp Pen</h2>
+        <p class="section-desc">A premium metallic writing ballpoint pen engineered with a hidden custom signature stamp.</p>
+      </div>
+
+      <div class="stamp-grid">
+        <div class="stamp-gallery-wrapper">
+          <div class="stamp-main-view" onclick="openLightbox(document.getElementById('stamp-main-img').src, 'Signature Stamp Pen Closeup')">
+            <img id="stamp-main-img" src="images/pen stamp1.jpg" alt="Signature Stamp Pen main display">
+            <div class="zoom-overlay">
+              <span class="zoom-badge">🔍 Click to Enlarge</span>
+            </div>
+          </div>
+          
+          <div class="stamp-thumb-row">
+            <div class="stamp-thumb active" onclick="switchStampImage('images/pen stamp1.jpg', this)">
+              <img src="images/pen stamp1.jpg" alt="Stamping on paper">
+            </div>
+            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp2.jpg', this)">
+              <img src="images/pen stamp2.jpg" alt="Pen writing mode">
+            </div>
+            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp3.jpg', this)">
+              <img src="images/pen stamp3.jpg" alt="Pen multi angles">
+            </div>
+            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp4.jpg', this)">
+              <img src="images/pen stamp4.jpg" alt="Color variants">
+            </div>
+            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp7.jpg', this)">
+              <img src="images/pen stamp7.jpg" alt="Dimensions & sizes">
+            </div>
+            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp8.jpg', this)">
+              <img src="images/pen stamp8.jpg" alt="Metallic silver finish">
+            </div>
+          </div>
+        </div>
+
+        <div class="stamp-details">
+          <h3>Custom Signature Stamp Pen</h3>
+          <div class="price-badge">₹500 <span>/ unit (or bundled with Pro plan)</span></div>
+
+          <div class="stamp-specs-list">
+            <div class="spec-item">
+              <div class="spec-icon">✓</div>
+              <div>
+                <strong>Dual Functionality (Write + Stamp)</strong>
+                <span>Seamlessly switch between smooth ballpoint ink and your custom pre-inked signature stamp.</span>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <div class="spec-icon">📏</div>
+              <div>
+                <strong>Imprint Size: 3.5 cm × 0.8 cm</strong>
+                <span>Standard legal size, ideal for Doctor prescriptions, Bank cheques, Invoices, and Official Deeds.</span>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <div class="spec-icon">💧</div>
+              <div>
+                <strong>Pre-Inked (1,000+ Clear Impressions)</strong>
+                <span>Oil-based, waterproof ink that dries instantly without smudging. Easily refillable.</span>
+              </div>
+            </div>
+
+            <div class="spec-item">
+              <div class="spec-icon">🛡️</div>
+              <div>
+                <strong>Solid Metallic Body & Pocket Clip</strong>
+                <span>19.2 cm overall length with luxury weighted feel and durable spring-action mechanism.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="color-options-box">
+            <div class="color-options-title">Available Body Finishes</div>
+            <div class="color-dots">
+              <div class="color-pill"><span class="color-dot" style="background:#111;"></span> Matte Black</div>
+              <div class="color-pill"><span class="color-dot" style="background:#c0c0c0;"></span> Sleek Silver</div>
+              <div class="color-pill"><span class="color-dot" style="background:#103b7b;"></span> Royal Blue</div>
+              <div class="color-pill"><span class="color-dot" style="background:#800020;"></span> Wine Red</div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="#orders" onclick="openOrderModal('Stamp Only (₹500)'); return false;" class="button-whatsapp">
+              <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+              Order Stamp Pen on WhatsApp
+            </a>
+            <a href="#orders" class="button-secondary" onclick="openOrderModal('Stamp Only (₹500)'); return false;">Customize Details</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS PROCESS SECTION -->
+    <section id="how-it-works" class="how-it-works-section">
+      <div class="section-header">
+        <span class="section-tag">Simple & Transparent</span>
+        <h2 class="section-title">How The Process Works</h2>
+        <p class="section-desc">From your order to drafting, revisions, and final doorstep delivery of your signature & stamp.</p>
+      </div>
+
+      <!-- Process Banner Image -->
+      <div class="process-banner-card" onclick="openLightbox('images/how does it work.png', 'Complete Custom Pen Stamp & Signature Design Workflow')">
+        <img src="images/how does it work.png" alt="Custom Pen Stamp & Signature Design Process Infographic">
+        <div class="process-banner-hint">🔍 Click to zoom full process chart</div>
+      </div>
+
+      <!-- Steps Breakdown -->
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-title">Payment Successful</div>
+          <div class="step-desc">Choose your package and complete the payment on WhatsApp.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-title">Order Confirmed</div>
+          <div class="step-desc">Send your name, profession, and any specific style preferences.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-title">Design Drafting</div>
+          <div class="step-desc">Our master calligrapher creates 4 to 8 unique signature concepts in 3 days.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-title">Share Samples</div>
+          <div class="step-desc">Receive high-res proof sheets directly via WhatsApp.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">5</div>
+          <div class="step-title">Select Favorite</div>
+          <div class="step-desc">Pick the design that best matches your personal aura and identity.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">6</div>
+          <div class="step-title">Unlimited Refinements</div>
+          <div class="step-desc">We refine loops, angles, and flourishes until you are 100% satisfied.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">7</div>
+          <div class="step-title">Deliver Final Product</div>
+          <div class="step-desc">Receive transparent PNGs, practice sheet, and dispatched physical Stamp Pen.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO DEMO SECTION -->
+    <section id="demo-video" class="video-section">
+      <div class="section-header">
+        <span class="section-tag">Watch In Action</span>
+        <h2 class="section-title">See The Stamp Pen In Action</h2>
+        <p class="section-desc">Watch how smoothly the hidden signature stamp pops out and stamps on paper.</p>
+      </div>
+
+      <div class="video-container">
+        <video controls poster="images/pen stamp3.jpg" preload="metadata">
+          <source src="videos/video.mp4" type="video/mp4">
+          <source src="videos/advertisement (1).mp4" type="video/mp4">
+          Your browser does not support HTML5 video.
+        </video>
+      </div>
+    </section>
+
+    <!-- WHATSAPP CUSTOMIZATION GUIDE -->
+    <section class="customization-guide">
+      <div class="guide-image-container" onclick="openLightbox('images/pen stamp5 copy.jpg', 'Pen Customization WhatsApp Format Guide')">
+        <img src="images/pen stamp5 copy.jpg" alt="WhatsApp customization instructions guide">
+      </div>
+
+      <div class="guide-content">
+        <span class="section-tag">Ordering Guide</span>
+        <h3>How To Customize Your Pen Stamp</h3>
+        <p>After connecting on WhatsApp, send us your text matter and color preferences in this simple format:</p>
+
+        <div class="template-box" id="template-text">
+MATTER: DR. ALISON ANTONY
+        MBBS, REG. NO: 123456
+PEN COLOR: BLACK BODY
+STAMP COLOR: VIOLET / BLUE / BLACK
+          <button class="copy-template-btn" onclick="copyTemplate()">Copy Text</button>
+        </div>
+
+        <p style="font-size:0.88rem; color:var(--muted);">We will generate proofs for your approval before engraving and assembling your stamp.</p>
+
+        <a href="#orders" onclick="openOrderModal('Stamp Only (₹500)'); return false;" class="button-whatsapp">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+          Send Format via WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- PLANS & PRICING -->
+    <section id="plans" class="plans">
+      <!-- Plan 1: Basic Plan -->
+      <article class="plan-card">
+        <div>
+          <h3>Basic Plan</h3>
+          <p class="plan-subtitle">Perfect for individuals wanting a quick signature upgrade.</p>
+          <div class="plan-price">₹399 <span>one-time</span></div>
+          <ul>
+            <li>4 Custom signature concepts</li>
+            <li>2 Revision rounds</li>
+            <li>Practice worksheet included (PDF)</li>
+            <li>Ready for print & use (PNG)</li>
+            <li>3-Day turnaround time</li>
+          </ul>
+        </div>
+        <button class="button-secondary" style="width:100%; cursor:pointer;" onclick="openOrderModal('Basic Plan (₹399)')">Order Basic</button>
+      </article>
+
+      <!-- Plan 2: Pro Plan -->
+      <article class="plan-card best">
+        <div class="plan-badge">Most Popular</div>
+        <div>
+          <h3>Pro Plan</h3>
+          <p class="plan-subtitle">Complete personal branding for executives, doctors & entrepreneurs.</p>
+          <div class="plan-price">₹799 <span>one-time</span></div>
+          <ul>
+            <li>6–8 Premium signature variations</li>
+            <li><strong>Unlimited revisions</strong> until 100% satisfied</li>
+            <li>High-res transparent PNG</li>
+            <li>Signature ready for cards, email & stamps</li>
+            <li>Priority 48-hour delivery</li>
+          </ul>
+        </div>
+        <button class="button-whatsapp" style="width:100%; cursor:pointer;" onclick="openOrderModal('Pro Plan (₹799)')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+          Order Pro
+        </button>
+      </article>
+
+      <!-- Plan 3: Stamp + Pro Combo -->
+      <article class="plan-card">
+        <div class="plan-badge" style="background: linear-gradient(135deg, #2fe06f 0%, #159c47 100%); color:#fff;">Best Value</div>
+        <div>
+          <h3>Stamp + Pro Combo</h3>
+          <p class="plan-subtitle">Full signature package + physical Custom Stamp Pen delivered to your door.</p>
+          <div class="plan-price">₹999 <span>all inclusive</span></div>
+          <ul>
+            <li>All benefits of Pro Plan (6–8 designs)</li>
+            <li><strong>1× Custom Metallic Stamp Pen</strong> included</li>
+            <li>Pre-inked for 1,000+ impressions</li>
+            <li>Choice of pen body & stamp ink colors</li>
+            <li>Free shipping across India</li>
+          </ul>
+        </div>
+        <button class="button-secondary" style="width:100%; cursor:pointer;" onclick="openOrderModal('Stamp + Pro Combo (₹999)')">Order Combo</button>
+      </article>
+
+      <!-- Plan 4: Stamp Only for Existing Signature -->
+      <article class="plan-card">
+        <div>
+          <h3>Stamp Only</h3>
+          <p class="plan-subtitle">Only stamp pen customized for your <strong>existing signature</strong>.</p>
+          <div class="plan-price">₹500 <span>one-time</span></div>
+          <ul>
+            <li>Custom Stamp Pen for your existing sign</li>
+            <li><strong>1× Metallic Body Pen & Stamp</strong> (Write + Stamp)</li>
+            <li>Pre-inked for 1,000+ clear impressions</li>
+            <li>Choice of pen body & stamp ink colors</li>
+            <li>Free shipping across India</li>
+          </ul>
+        </div>
+        <button class="button-secondary" style="width:100%; cursor:pointer;" onclick="openOrderModal('Stamp Only (₹500)')">Order Stamp Only</button>
+      </article>
+    </section>
+
+    <!-- GUARANTEE & BENEFITS -->
+    <section class="guarantee-section">
+      <div class="offer-banner">
+        <div class="label">100% Satisfaction Guarantee</div>
+        <h2>Love Your Signature Or Get a 100% Full Refund.</h2>
+        <p>We work tirelessly with you until you are completely in love with your new signature. If we cannot create a design you adore, we will refund your money with no questions asked.</p>
+        <div>
+          <a class="button-whatsapp" href="#orders" onclick="openOrderModal('Pro Plan (₹799)'); return false;">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+            Start Risk-Free via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div class="feat-text">Designed by Master Calligrapher</div>
+            <span>Over 5+ years of dedicated professional lettering expertise.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div class="feat-text">Practice Sheet Ready In 30 Mins</div>
+            <span>Guided stroke worksheets so you can sign naturally and effortlessly.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div class="feat-text">Transparent Assets</div>
+            <span>High-DPI vector files for documents, contracts, logos, and stamps.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div class="feat-text">Unlimited Follow-up Revisions</div>
+            <span>We continuously refine loops, slants, and balance until perfection.</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <strong>FREE</strong>
+          <div>
+            <div class="feat-text">Lifetime Signature Asset</div>
+            <span>One-time investment for a distinctive signature you will use for life.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- USE CASES ICONS -->
+    <section class="icons-section">
+      <div class="section-header" style="margin-bottom: 28px;">
+        <span class="section-tag">Versatile Applications</span>
+        <h2 class="section-title">Where You Can Use Your Signature</h2>
+      </div>
+
+      <div class="icons-grid">
+        <div class="icon-card">
+          <div class="icon-glyph">📄</div>
+          <strong>Daily Documents & Legal Papers</strong>
+          <span>Certificates, contracts, and legal deeds.</span>
+        </div>
+        <div class="icon-card">
+          <div class="icon-glyph">✒️</div>
+          <strong>Executive Pen Stamp</strong>
+          <span>Instant signature stamping with our 2-in-1 pen.</span>
+        </div>
+        <div class="icon-card">
+          <div class="icon-glyph">🏷️</div>
+          <strong>Logo & Personal Branding</strong>
+          <span>Signature mark for watermarks and branding.</span>
+        </div>
+        <div class="icon-card">
+          <div class="icon-glyph">💳</div>
+          <strong>Business Cards & Stationery</strong>
+          <span>Ready-to-print luxury touch for stationery.</span>
+        </div>
+        <div class="icon-card">
+          <div class="icon-glyph">📧</div>
+          <strong>Email Sign-off & PDF Sign</strong>
+          <span>Transparent PNG ready for documents and online signing.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 SignLogo. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#portfolio" onclick="openPortfolioModal(); return false;">Signature Portfolio</a>
+        <a href="#stamp-pen">Stamp Pen</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#plans">Plans</a>
+        <a href="#orders" onclick="openOrderModal('Pro Plan (₹799)'); return false;" style="color:#25D366; font-weight:700;">Order on WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER POPUP MODAL -->
+  <div id="orderModal" class="modal-overlay" onclick="closeOrderModal(event)">
+    <div class="modal-box order-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeOrderModal()">&times;</button>
+      
+      <div class="section-header" style="margin-bottom: 20px; text-align: left;">
+        <span class="section-tag" style="background:rgba(37,211,102,0.15); border-color:rgba(37,211,102,0.3); color:#25D366;">Instant WhatsApp Order</span>
+        <h2 class="section-title" style="font-size: 1.6rem; margin-bottom: 6px;">Place Your Order</h2>
+        <p class="section-desc" style="font-size: 0.88rem;">Fill in your details below to chat with our design team directly on WhatsApp.</p>
+      </div>
+
+      <form id="orderForm" onsubmit="event.preventDefault(); orderViaWhatsAppDirect();">
+        <div class="order-form-grid">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Your Full Name *</label>
+              <input type="text" id="fullName" class="form-control" placeholder="e.g. Dr. Alison Antony">
+            </div>
+            <div class="form-group">
+              <label for="phoneNum">Phone Number *</label>
+              <input type="tel" id="phoneNum" class="form-control" placeholder="e.g. 9876543210">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="planSelect">Selected Plan / Product *</label>
+            <select id="planSelect" class="form-control" onchange="handlePlanChange()">
+              <optgroup label="── ✍️ Signature Design Plans ──">
+                <option value="Pro Plan (₹799)">Pro Plan (₹799) — 6–8 Designs (Most Popular)</option>
+                <option value="Basic Plan (₹399)">Basic Plan (₹399) — 4 Concepts</option>
+              </optgroup>
+              <optgroup label="── 🎁 Combos (Signature + Stamp) ──">
+                <option value="Stamp + Pro Combo (₹999)">Stamp + Pro Combo (₹999) — Signature + Stamp Pen</option>
+              </optgroup>
+              <optgroup label="── 🖋️ Physical Stamp Only ──">
+                <option value="Stamp Only (₹500)">Stamp Only (₹500) — For Existing Signature</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <!-- Name for Design a Signature (shown for Pro Plan, Basic Plan, and Stamp + Pro Combo) -->
+          <div id="signatureNameGroup" class="form-group">
+            <label for="signatureName">Name for Design a Signature *</label>
+            <input type="text" id="signatureName" class="form-control" placeholder="e.g. Dr. Alison Antony or Alison A. (exact name for signature)">
+          </div>
+
+          <!-- Notice for Stamp Only (Existing Signature) -->
+          <div id="existingSignatureNotice" class="form-group" style="display:none; background: rgba(212, 156, 54, 0.1); border: 1px dashed var(--accent); padding: 12px 14px; border-radius: 10px;">
+            <div style="color: var(--accent-light); font-size: 0.88rem; font-weight: 600;">📷 Existing Signature Upload:</div>
+            <div style="color: var(--muted); font-size: 0.82rem; margin-top: 4px;">You can directly send a photo or scan of your signature on WhatsApp after submitting.</div>
+          </div>
+
+          <!-- Dedicated Stamp Options (shown for Stamp + Pro Combo or Stamp Only) -->
+          <div id="stampCustomizationRow" class="form-row" style="display:none;">
+            <div class="form-group">
+              <label for="penColor">Pen Body Color</label>
+              <select id="penColor" class="form-control">
+                <option value="Matte Black">Matte Black</option>
+                <option value="Sleek Silver">Sleek Silver</option>
+                <option value="Royal Blue">Royal Blue</option>
+                <option value="Wine Red">Wine Red</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="stampInkColor">Stamp Ink Color</label>
+              <select id="stampInkColor" class="form-control">
+                <option value="Violet">Violet Ink (Standard)</option>
+                <option value="Blue">Blue Ink</option>
+                <option value="Black">Black Ink</option>
+                <option value="Red">Red Ink</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Delivery Address (shown only for physical stamp or combo plan) -->
+          <div id="deliveryAddressGroup" class="form-group" style="display:none;">
+            <label for="deliveryAddress">Delivery Address (for Stamp Pen Shipping) *</label>
+            <textarea id="deliveryAddress" class="form-control" rows="2" placeholder="Flat / House No., Street, Landmark, City, State & PIN Code"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="styleNotes">Notes / Style Preference (Optional)</label>
+            <textarea id="styleNotes" class="form-control" rows="2" placeholder="e.g., Executive style, fast signing, include designation MBBS..."></textarea>
+          </div>
+
+          <!-- WhatsApp Order Link Button -->
+          <button type="submit" class="whatsapp-order-btn">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
+            Order via WhatsApp (+91 7019800919)
+          </button>
+
+          <div class="order-note">
+            🔒 Direct WhatsApp chat • Instant proofing & previews • 100% Money-back guarantee
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIGNATURE PORTFOLIO POPUP MODAL -->
+  <div id="portfolioModal" class="modal-overlay" onclick="closePortfolioModal(event)">
+    <div class="portfolio-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closePortfolioModal()">&times;</button>
+      
+      <div class="section-header" style="margin-bottom: 28px;">
         <span class="section-tag">Signature Portfolio</span>
         <h2 class="section-title">Handcrafted Signature Designs</h2>
         <p class="section-desc">Explore sample signatures crafted for our clients. Each signature is drawn uniquely to reflect confidence, authority, and artistic grace.</p>
@@ -1641,423 +2255,8 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- SIGNATURE STAMP PEN SHOWCASE -->
-    <section id="stamp-pen" class="stamp-showcase-section">
-      <div class="section-header">
-        <span class="section-tag">Physical Product</span>
-        <h2 class="section-title">2-in-1 Signature Stamp Pen</h2>
-        <p class="section-desc">A premium metallic writing ballpoint pen engineered with a hidden custom signature stamp.</p>
-      </div>
-
-      <div class="stamp-grid">
-        <div class="stamp-gallery-wrapper">
-          <div class="stamp-main-view" onclick="openLightbox(document.getElementById('stamp-main-img').src, 'Signature Stamp Pen Closeup')">
-            <img id="stamp-main-img" src="images/pen stamp1.jpg" alt="Signature Stamp Pen main display">
-            <div class="zoom-overlay">
-              <span class="zoom-badge">🔍 Click to Enlarge</span>
-            </div>
-          </div>
-          
-          <div class="stamp-thumb-row">
-            <div class="stamp-thumb active" onclick="switchStampImage('images/pen stamp1.jpg', this)">
-              <img src="images/pen stamp1.jpg" alt="Stamping on paper">
-            </div>
-            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp2.jpg', this)">
-              <img src="images/pen stamp2.jpg" alt="Pen writing mode">
-            </div>
-            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp3.jpg', this)">
-              <img src="images/pen stamp3.jpg" alt="Pen multi angles">
-            </div>
-            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp4.jpg', this)">
-              <img src="images/pen stamp4.jpg" alt="Color variants">
-            </div>
-            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp7.jpg', this)">
-              <img src="images/pen stamp7.jpg" alt="Dimensions & sizes">
-            </div>
-            <div class="stamp-thumb" onclick="switchStampImage('images/pen stamp8.jpg', this)">
-              <img src="images/pen stamp8.jpg" alt="Metallic silver finish">
-            </div>
-          </div>
-        </div>
-
-        <div class="stamp-details">
-          <h3>Custom Signature Stamp Pen</h3>
-          <div class="price-badge">₹400 <span>/ unit (or bundled with Pro plan)</span></div>
-
-          <div class="stamp-specs-list">
-            <div class="spec-item">
-              <div class="spec-icon">✓</div>
-              <div>
-                <strong>Dual Functionality (Write + Stamp)</strong>
-                <span>Seamlessly switch between smooth ballpoint ink and your custom pre-inked signature stamp.</span>
-              </div>
-            </div>
-
-            <div class="spec-item">
-              <div class="spec-icon">📏</div>
-              <div>
-                <strong>Imprint Size: 3.5 cm × 0.8 cm</strong>
-                <span>Standard legal size, ideal for Doctor prescriptions, Bank cheques, Invoices, and Official Deeds.</span>
-              </div>
-            </div>
-
-            <div class="spec-item">
-              <div class="spec-icon">💧</div>
-              <div>
-                <strong>Pre-Inked (1,000+ Clear Impressions)</strong>
-                <span>Oil-based, waterproof ink that dries instantly without smudging. Easily refillable.</span>
-              </div>
-            </div>
-
-            <div class="spec-item">
-              <div class="spec-icon">🛡️</div>
-              <div>
-                <strong>Solid Metallic Body & Pocket Clip</strong>
-                <span>19.2 cm overall length with luxury weighted feel and durable spring-action mechanism.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="color-options-box">
-            <div class="color-options-title">Available Body Finishes</div>
-            <div class="color-dots">
-              <div class="color-pill"><span class="color-dot" style="background:#111;"></span> Matte Black</div>
-              <div class="color-pill"><span class="color-dot" style="background:#c0c0c0;"></span> Sleek Silver</div>
-              <div class="color-pill"><span class="color-dot" style="background:#103b7b;"></span> Royal Blue</div>
-              <div class="color-pill"><span class="color-dot" style="background:#800020;"></span> Wine Red</div>
-            </div>
-          </div>
-
-          <div style="display:flex; gap:14px; flex-wrap:wrap;">
-            <a href="https://wa.me/917019800919?text=Hi%2C%20I%20want%20to%20order%20the%20Custom%20Signature%20Stamp%20Pen" target="_blank" class="button-whatsapp">
-              <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
-              Order Stamp Pen on WhatsApp
-            </a>
-            <a href="#orders" class="button-secondary" onclick="selectPlan('Stamp Pen Only (₹400)')">Customize Details</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS PROCESS SECTION -->
-    <section id="how-it-works" class="how-it-works-section">
-      <div class="section-header">
-        <span class="section-tag">Simple & Transparent</span>
-        <h2 class="section-title">How The Process Works</h2>
-        <p class="section-desc">From your order to drafting, revisions, and final doorstep delivery of your signature & stamp.</p>
-      </div>
-
-      <!-- Process Banner Image -->
-      <div class="process-banner-card" onclick="openLightbox('images/how does it work.png', 'Complete Custom Pen Stamp & Signature Design Workflow')">
-        <img src="images/how does it work.png" alt="Custom Pen Stamp & Signature Design Process Infographic">
-        <div class="process-banner-hint">🔍 Click to zoom full process chart</div>
-      </div>
-
-      <!-- Steps Breakdown -->
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-number">1</div>
-          <div class="step-title">Payment Successful</div>
-          <div class="step-desc">Choose your package and complete the payment on WhatsApp.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">2</div>
-          <div class="step-title">Order Confirmed</div>
-          <div class="step-desc">Send your name, profession, and any specific style preferences.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">3</div>
-          <div class="step-title">Design Drafting</div>
-          <div class="step-desc">Our master calligrapher creates 4 to 8 unique signature concepts in 3 days.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">4</div>
-          <div class="step-title">Share Samples</div>
-          <div class="step-desc">Receive high-res proof sheets directly via WhatsApp.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">5</div>
-          <div class="step-title">Select Favorite</div>
-          <div class="step-desc">Pick the design that best matches your personal aura and identity.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">6</div>
-          <div class="step-title">Unlimited Refinements</div>
-          <div class="step-desc">We refine loops, angles, and flourishes until you are 100% satisfied.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">7</div>
-          <div class="step-title">Deliver Final Product</div>
-          <div class="step-desc">Receive transparent PNGs, practice sheet, and dispatched physical Stamp Pen.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIDEO DEMO SECTION -->
-    <section id="demo-video" class="video-section">
-      <div class="section-header">
-        <span class="section-tag">Watch In Action</span>
-        <h2 class="section-title">See The Stamp Pen In Action</h2>
-        <p class="section-desc">Watch how smoothly the hidden signature stamp pops out and stamps on paper.</p>
-      </div>
-
-      <div class="video-container">
-        <video controls poster="images/pen stamp3.jpg" preload="metadata">
-          <source src="videos/video.mp4" type="video/mp4">
-          <source src="videos/advertisement (1).mp4" type="video/mp4">
-          Your browser does not support HTML5 video.
-        </video>
-      </div>
-    </section>
-
-    <!-- WHATSAPP CUSTOMIZATION GUIDE -->
-    <section class="customization-guide">
-      <div class="guide-image-container" onclick="openLightbox('images/pen stamp5 copy.jpg', 'Pen Customization WhatsApp Format Guide')">
-        <img src="images/pen stamp5 copy.jpg" alt="WhatsApp customization instructions guide">
-      </div>
-
-      <div class="guide-content">
-        <span class="section-tag">Ordering Guide</span>
-        <h3>How To Customize Your Pen Stamp</h3>
-        <p>After connecting on WhatsApp, send us your text matter and color preferences in this simple format:</p>
-
-        <div class="template-box" id="template-text">
-MATTER: DR. ALISON ANTONY
-        MBBS, REG. NO: 123456
-PEN COLOR: BLACK BODY
-STAMP COLOR: VIOLET / BLUE / BLACK
-          <button class="copy-template-btn" onclick="copyTemplate()">Copy Text</button>
-        </div>
-
-        <p style="font-size:0.88rem; color:var(--muted);">We will generate digital proofs for your approval before engraving and assembling your stamp.</p>
-
-        <a href="https://wa.me/917019800919?text=MATTER%3A%20Your%20Name%0APEN%20COLOR%3A%20Black%0ASTAMP%20COLOR%3A%20Blue" target="_blank" class="button-whatsapp">
-          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
-          Send Format via WhatsApp
-        </a>
-      </div>
-    </section>
-
-    <!-- PLANS & PRICING -->
-    <section id="plans" class="plans">
-      <article class="plan-card">
-        <div>
-          <h3>Basic Plan</h3>
-          <p class="plan-subtitle">Perfect for individuals wanting a quick signature upgrade.</p>
-          <div class="plan-price">₹399 <span>one-time</span></div>
-          <ul>
-            <li>4 Custom signature concepts</li>
-            <li>2 Revision rounds</li>
-            <li>Practice worksheet included (PDF)</li>
-            <li>Ready for print & digital use (PNG)</li>
-            <li>3-Day turnaround time</li>
-          </ul>
-        </div>
-        <a class="button-secondary" href="#orders" onclick="selectPlan('Basic Plan (₹399)')">Order Basic on WhatsApp</a>
-      </article>
-
-      <article class="plan-card best">
-        <div class="plan-badge">Most Popular</div>
-        <div>
-          <h3>Pro Plan</h3>
-          <p class="plan-subtitle">Complete personal branding for executives, doctors & entrepreneurs.</p>
-          <div class="plan-price">₹799 <span>one-time</span></div>
-          <ul>
-            <li>6–8 Premium signature variations</li>
-            <li><strong>Unlimited revisions</strong> until 100% satisfied</li>
-            <li>High-res transparent digital PNG + Vector SVG</li>
-            <li>30-minute practice master worksheet</li>
-            <li>Digital signature ready for cards, email & stamps</li>
-            <li>Priority 48-hour delivery</li>
-          </ul>
-        </div>
-        <a class="button-whatsapp" href="#orders" onclick="selectPlan('Pro Plan (₹799)')">
-          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
-          Order Pro on WhatsApp
-        </a>
-      </article>
-
-      <article class="plan-card">
-        <div>
-          <h3>Stamp + Pro Combo</h3>
-          <p class="plan-subtitle">Full digital package + physical Custom Stamp Pen delivered to your door.</p>
-          <div class="plan-price">₹999 <span>all inclusive</span></div>
-          <ul>
-            <li>All benefits of Pro Plan (6–8 designs)</li>
-            <li><strong>1× Custom Metallic Stamp Pen</strong> included</li>
-            <li>Pre-inked for 1,000+ impressions</li>
-            <li>Choice of pen body & stamp ink colors</li>
-            <li>Free shipping across India</li>
-          </ul>
-        </div>
-        <a class="button-secondary" href="#orders" onclick="selectPlan('Stamp + Pro Combo (₹999)')">Order Combo on WhatsApp</a>
-      </article>
-    </section>
-
-    <!-- GUARANTEE & BENEFITS -->
-    <section class="guarantee-section">
-      <div class="offer-banner">
-        <div class="label">100% Satisfaction Guarantee</div>
-        <h2>Love Your Signature Or Get a 100% Full Refund.</h2>
-        <p>We work tirelessly with you until you are completely in love with your new signature. If we cannot create a design you adore, we will refund your money with no questions asked.</p>
-        <div>
-          <a class="button-whatsapp" href="#orders">
-            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
-            Start Risk-Free via WhatsApp
-          </a>
-        </div>
-      </div>
-
-      <div class="feature-list">
-        <div class="feature-item">
-          <strong>FREE</strong>
-          <div>
-            <div class="feat-text">Designed by Master Calligrapher</div>
-            <span>Over 5+ years of dedicated professional lettering expertise.</span>
-          </div>
-        </div>
-        <div class="feature-item">
-          <strong>FREE</strong>
-          <div>
-            <div class="feat-text">Practice Sheet Ready In 30 Mins</div>
-            <span>Guided stroke worksheets so you can sign naturally and effortlessly.</span>
-          </div>
-        </div>
-        <div class="feature-item">
-          <strong>FREE</strong>
-          <div>
-            <div class="feat-text">Transparent Digital Assets</div>
-            <span>High-DPI vector files for documents, contracts, logos, and stamps.</span>
-          </div>
-        </div>
-        <div class="feature-item">
-          <strong>FREE</strong>
-          <div>
-            <div class="feat-text">Unlimited Follow-up Revisions</div>
-            <span>We continuously refine loops, slants, and balance until perfection.</span>
-          </div>
-        </div>
-        <div class="feature-item">
-          <strong>FREE</strong>
-          <div>
-            <div class="feat-text">Lifetime Signature Asset</div>
-            <span>One-time investment for a distinctive signature you will use for life.</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- USE CASES ICONS -->
-    <section class="icons-section">
-      <div class="section-header" style="margin-bottom: 28px;">
-        <span class="section-tag">Versatile Applications</span>
-        <h2 class="section-title">Where You Can Use Your Signature</h2>
-      </div>
-
-      <div class="icons-grid">
-        <div class="icon-card">
-          <div class="icon-glyph">📄</div>
-          <strong>Daily Documents & Legal Papers</strong>
-          <span>Certificates, contracts, and legal deeds.</span>
-        </div>
-        <div class="icon-card">
-          <div class="icon-glyph">✒️</div>
-          <strong>Executive Pen Stamp</strong>
-          <span>Instant signature stamping with our 2-in-1 pen.</span>
-        </div>
-        <div class="icon-card">
-          <div class="icon-glyph">🏷️</div>
-          <strong>Logo & Personal Branding</strong>
-          <span>Signature mark for watermarks and branding.</span>
-        </div>
-        <div class="icon-card">
-          <div class="icon-glyph">💳</div>
-          <strong>Business Cards & Stationery</strong>
-          <span>Ready-to-print luxury touch for stationery.</span>
-        </div>
-        <div class="icon-card">
-          <div class="icon-glyph">📧</div>
-          <strong>Email Sign-off & PDF Sign</strong>
-          <span>Transparent PNG ready for digital signatures.</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ORDER VIA WHATSAPP SECTION -->
-    <section class="contact-panel" id="orders">
-      <span class="section-tag" style="background:rgba(37,211,102,0.15); border-color:rgba(37,211,102,0.3); color:#25D366;">Instant WhatsApp Order</span>
-      <h2>Order Your Custom Signature on WhatsApp</h2>
-      <p>Enter your details below and click the button to chat with our design team directly on WhatsApp.</p>
-      
-      <div class="order-card-wrapper">
-        <form id="orderForm" onsubmit="event.preventDefault(); orderViaWhatsAppDirect();">
-          <div class="order-form-grid">
-            <div class="form-row">
-              <div class="form-group">
-                <label for="fullName">Your Full Name *</label>
-                <input type="text" id="fullName" class="form-control" placeholder="e.g. Dr. Alison Antony">
-              </div>
-              <div class="form-group">
-                <label for="phoneNum">Phone Number *</label>
-                <input type="tel" id="phoneNum" class="form-control" placeholder="e.g. 9876543210">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-group">
-                <label for="emailAddr">Email ID *</label>
-                <input type="email" id="emailAddr" class="form-control" placeholder="e.g. name@example.com">
-              </div>
-              <div class="form-group">
-                <label for="planSelect">Selected Plan / Product *</label>
-                <select id="planSelect" class="form-control">
-                  <option value="Pro Plan (₹799)">Pro Plan (₹799) - Most Popular</option>
-                  <option value="Basic Plan (₹399)">Basic Plan (₹399)</option>
-                  <option value="Stamp + Pro Combo (₹999)">Stamp + Pro Combo (₹999)</option>
-                  <option value="Stamp Pen Only (₹400)">Stamp Pen Only (₹400)</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="styleNotes">Notes / Style Preference (Optional)</label>
-              <textarea id="styleNotes" class="form-control" rows="2" placeholder="e.g., Executive style, fast signing, include designation MBBS..."></textarea>
-            </div>
-
-            <!-- WhatsApp Order Link Button -->
-            <a id="whatsappOrderLink" 
-               href="https://wa.me/917019800919?text=name%2C%20email%20id%2C%20phone%20number%2C%20selected%20plan%20or%20product" 
-               target="_blank" 
-               class="whatsapp-order-btn" 
-               onclick="orderViaWhatsAppDirect(); return false;">
-              <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
-              Order via WhatsApp (+91 7019800919)
-            </a>
-
-            <div class="order-note">
-              🔒 Direct WhatsApp chat • Instant proofing & previews • 100% Money-back guarantee
-            </div>
-          </div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div>© 2026 Unique Signature Design. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="#gallery">Gallery</a>
-        <a href="#stamp-pen">Stamp Pen</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#plans">Plans</a>
-        <a href="https://wa.me/917019800919?text=name%2C%20email%20id%2C%20phone%20number%2C%20selected%20plan%20or%20product" target="_blank" style="color:#25D366; font-weight:700;">Order on WhatsApp</a>
-      </div>
     </div>
-  </footer>
+  </div>
 
   <!-- LIGHTBOX MODAL -->
   <div id="lightboxModal" class="modal-overlay" onclick="closeLightbox(event)">
@@ -2070,6 +2269,56 @@ STAMP COLOR: VIOLET / BLUE / BLACK
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
+    // Signature Portfolio Modal Handling
+    function openPortfolioModal() {
+      const modal = document.getElementById('portfolioModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closePortfolioModal(e) {
+      const modal = document.getElementById('portfolioModal');
+      if (modal) {
+        modal.classList.remove('active');
+        checkAndRestoreScroll();
+      }
+    }
+
+    // Helper to restore body scroll only when all modals are closed
+    function checkAndRestoreScroll() {
+      const lightbox = document.getElementById('lightboxModal');
+      const portfolio = document.getElementById('portfolioModal');
+      const order = document.getElementById('orderModal');
+      const isAnyActive = (lightbox && lightbox.classList.contains('active')) ||
+                          (portfolio && portfolio.classList.contains('active')) ||
+                          (order && order.classList.contains('active'));
+      if (!isAnyActive) {
+        document.body.style.overflow = 'auto';
+      }
+    }
+
+    // Order Modal Handling
+    function openOrderModal(planName) {
+      if (planName) {
+        selectPlan(planName);
+      }
+      const modal = document.getElementById('orderModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeOrderModal(e) {
+      const modal = document.getElementById('orderModal');
+      if (modal) {
+        modal.classList.remove('active');
+        checkAndRestoreScroll();
+      }
+    }
+
     // Lightbox handling
     function openLightbox(src, caption) {
       const modal = document.getElementById('lightboxModal');
@@ -2083,13 +2332,26 @@ STAMP COLOR: VIOLET / BLUE / BLACK
 
     function closeLightbox() {
       const modal = document.getElementById('lightboxModal');
-      modal.classList.remove('active');
-      document.body.style.overflow = 'auto';
+      if (modal) {
+        modal.classList.remove('active');
+        checkAndRestoreScroll();
+      }
     }
 
     // Close on Escape key
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape') {
+        const lightbox = document.getElementById('lightboxModal');
+        const order = document.getElementById('orderModal');
+        const portfolio = document.getElementById('portfolioModal');
+        if (lightbox && lightbox.classList.contains('active')) {
+          closeLightbox();
+        } else if (order && order.classList.contains('active')) {
+          closeOrderModal();
+        } else if (portfolio && portfolio.classList.contains('active')) {
+          closePortfolioModal();
+        }
+      }
     });
 
     // Stamp gallery thumbnail switcher
@@ -2118,7 +2380,52 @@ STAMP COLOR: VIOLET / BLUE / BLACK
     function selectPlan(planName) {
       const select = document.getElementById('planSelect');
       if (select) {
-        select.value = planName;
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value.includes(planName) || planName.includes(select.options[i].value) || select.options[i].value.startsWith(planName.split(' ')[0])) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+        handlePlanChange();
+      }
+    }
+
+    function handlePlanChange() {
+      const select = document.getElementById('planSelect');
+      const stampRow = document.getElementById('stampCustomizationRow');
+      const sigNameGroup = document.getElementById('signatureNameGroup');
+      const existingNotice = document.getElementById('existingSignatureNotice');
+      const deliveryAddressGroup = document.getElementById('deliveryAddressGroup');
+      if (select) {
+        const val = select.value || '';
+        if (sigNameGroup) {
+          if (val.includes('Pro') || val.includes('Basic') || val.includes('Combo')) {
+            sigNameGroup.style.display = 'flex';
+          } else {
+            sigNameGroup.style.display = 'none';
+          }
+        }
+        if (existingNotice) {
+          if (val.includes('Existing') || (val.includes('Stamp Only') && !val.includes('Combo'))) {
+            existingNotice.style.display = 'block';
+          } else {
+            existingNotice.style.display = 'none';
+          }
+        }
+        if (stampRow) {
+          if (val.includes('Stamp') || val.includes('Combo')) {
+            stampRow.style.display = 'grid';
+          } else {
+            stampRow.style.display = 'none';
+          }
+        }
+        if (deliveryAddressGroup) {
+          if (val.includes('Stamp') || val.includes('Combo')) {
+            deliveryAddressGroup.style.display = 'flex';
+          } else {
+            deliveryAddressGroup.style.display = 'none';
+          }
+        }
       }
     }
 
@@ -2133,26 +2440,69 @@ STAMP COLOR: VIOLET / BLUE / BLACK
     // WhatsApp Direct Order Logic
     function orderViaWhatsAppDirect() {
       const name = document.getElementById('fullName').value.trim() || '';
-      const email = document.getElementById('emailAddr').value.trim() || '';
       const phone = document.getElementById('phoneNum').value.trim() || '';
       const plan = document.getElementById('planSelect').value;
+      const signatureName = document.getElementById('signatureName') ? document.getElementById('signatureName').value.trim() : '';
+      const deliveryAddress = document.getElementById('deliveryAddress') ? document.getElementById('deliveryAddress').value.trim() : '';
       const notes = document.getElementById('styleNotes').value.trim();
+      const penColor = document.getElementById('penColor') ? document.getElementById('penColor').value : '';
+      const stampInk = document.getElementById('stampInkColor') ? document.getElementById('stampInkColor').value : '';
 
-      let text = `name, email id, phone number, selected plan or product`;
+      const isPhysicalOrStamp = plan.includes('Stamp') || plan.includes('Combo');
+      const isSignatureDesignPlan = plan.includes('Pro') || plan.includes('Basic') || plan.includes('Combo');
+      const isExistingSignPlan = plan.includes('Existing') || (plan.includes('Stamp Only') && !plan.includes('Combo'));
 
-      if (name || email || phone || plan) {
-        text = `*Name:* ${name || 'N/A'}\n` +
-               `*Email ID:* ${email || 'N/A'}\n` +
-               `*Phone Number:* ${phone || 'N/A'}\n` +
-               `*Selected Plan / Product:* ${plan}`;
-        if (notes) {
-          text += `\n*Notes:* ${notes}`;
-        }
+      if (!name) {
+        alert('Please enter your full name.');
+        document.getElementById('fullName').focus();
+        return;
+      }
+      if (!phone) {
+        alert('Please enter your phone number.');
+        document.getElementById('phoneNum').focus();
+        return;
+      }
+      if (isSignatureDesignPlan && !signatureName) {
+        alert('Please enter the name you want for the signature design.');
+        document.getElementById('signatureName').focus();
+        return;
+      }
+      if (isPhysicalOrStamp && !deliveryAddress) {
+        alert('Please enter your delivery address for physical shipment.');
+        document.getElementById('deliveryAddress').focus();
+        return;
+      }
+
+      let text = `*Name:* ${name}\n` +
+                 `*Phone Number:* ${phone}\n` +
+                 `*Selected Plan / Product:* ${plan}`;
+      
+      if (signatureName && isSignatureDesignPlan) {
+        text += `\n*Name for Design a Signature:* ${signatureName}`;
+      }
+
+      if (isExistingSignPlan) {
+        text += `\n*Note:* I will send a photo/scan of my existing signature for this stamp.`;
+      }
+
+      if (isPhysicalOrStamp) {
+        text += `\n*Pen Body Color:* ${penColor}` +
+                `\n*Stamp Ink Color:* ${stampInk}` +
+                `\n*Delivery Address:* ${deliveryAddress}`;
+      }
+
+      if (notes) {
+        text += `\n*Notes / Preference:* ${notes}`;
       }
 
       const whatsappUrl = `https://wa.me/917019800919?text=${encodeURIComponent(text)}`;
       window.open(whatsappUrl, '_blank');
     }
+
+    // Initialize plan form state on load
+    document.addEventListener('DOMContentLoaded', () => {
+      handlePlanChange();
+    });
   </script>
 </body>
 </html>

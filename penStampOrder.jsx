@@ -43,9 +43,9 @@ function useLocalStorage(key, initial) {
 
 function OrderForm() {
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  // Allow selecting Basic, Pro, or Stamp plans
+  const [signatureName, setSignatureName] = useState('');
+  // Allow selecting Basic, Pro, Stamp Combo, or Stamp Pen Only plans
   // If a plan button was clicked on the page, capture it via sessionStorage so the form opens with that plan selected
   const initialPlan = sessionStorage.getItem('selected_plan') || 'pro';
   if (sessionStorage.getItem('selected_plan')) { sessionStorage.removeItem('selected_plan'); }
@@ -75,7 +75,6 @@ function OrderForm() {
         if (p) setPlan(p);
         // accept prefilled quick details if provided
         if (d && d.name) setName(d.name);
-        if (d && d.email) setEmail(d.email);
         if (d && d.phone) setPhone(d.phone);
         if (d && d.notes) setNotes(d.notes);
         setModalOpen(true);
@@ -121,12 +120,11 @@ function OrderForm() {
 
   function validate() {
     if (!name.trim()) return 'Please enter your full name.';
-    if (!email.trim() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return 'Please enter a valid email.';
     if (!phone.trim()) return 'Please enter your phone number and verify with OTP.';
-    if (!otpVerified) return 'Please verify your phone with OTP before placing the order.';
-    // If basic plan + any stamp/add-on selected, address is required for delivery
+    // If physical stamp or stamp combo plan or any stamp add-on is selected, delivery address is required
     const anyAddOn = nameImprint || phoneImprint || penStamp || keychainStamp || diamondStamp;
-    if (plan === 'basic' && anyAddOn && !address.trim()) return 'Please provide a delivery address for stamp/add-on items.';
+    const isPhysicalOrStamp = plan === 'stamp-pro-combo' || plan === 'stamp' || plan === 'stamp-pen-only' || anyAddOn;
+    if (isPhysicalOrStamp && !address.trim()) return 'Please provide a delivery address for physical stamp / combo delivery.';
     return null;
   }
 
@@ -180,7 +178,7 @@ function OrderForm() {
     setTimeout(() => {
       const orderId = 'ORD' + Date.now();
       const created = new Date().toISOString();
-      const payload = { id: orderId, created, name, email, phone, phoneVerified: otpVerified, plan, addOns: { nameImprint, phoneImprint, penStamp, keychainStamp, diamondStamp }, address, notes };
+      const payload = { id: orderId, created, name, phone, signatureName, phoneVerified: otpVerified, plan, addOns: { nameImprint, phoneImprint, penStamp, keychainStamp, diamondStamp }, address, notes };
       setOrders([payload, ...orders]);
       setOrder(payload);
       setSubmitting(false);
@@ -200,7 +198,7 @@ function OrderForm() {
       const selectedAddOns = [];
       if (addOns.nameImprint) selectedAddOns.push('Name imprint');
       if (addOns.phoneImprint) selectedAddOns.push('Phone imprint');
-      if (addOns.penStamp) selectedAddOns.push('Pen stamp (₹400)');
+      if (addOns.penStamp) selectedAddOns.push('Pen stamp (₹500)');
       if (addOns.keychainStamp) selectedAddOns.push('Keychain stamp (₹400)');
       if (addOns.diamondStamp) selectedAddOns.push('Diamond stamp (₹500)');
 
@@ -210,14 +208,15 @@ function OrderForm() {
           <div className="order-summary">
             <div><strong>Order ID:</strong> {order.id}</div>
             <div><strong>Name:</strong> {order.name}</div>
-            <div><strong>Plan:</strong> {order.plan}</div>
+            {order.signatureName && <div><strong>Name for Signature:</strong> {order.signatureName}</div>}
+            <div><strong>Plan / Product:</strong> {order.plan}</div>
             <div><strong>Add-ons:</strong> {selectedAddOns.length ? selectedAddOns.join(', ') : 'None'}</div>
             <div><strong>Phone verified:</strong> {order.phoneVerified ? 'Yes' : 'No'}</div>
-            <div style={{marginTop:8}} className="small">A confirmation was generated locally. In a production setup this would be sent to the server and emailed to you.</div>
+            <div style={{marginTop:8}} className="small">A confirmation was generated locally. In a production setup this would be sent to the server.</div>
           </div>
           <div style={{marginTop:12}} className="form-actions">
             <button className="button primary" onClick={() => { navigator.clipboard && navigator.clipboard.writeText(order.id); alert('Order ID copied to clipboard') }}>Copy Order ID</button>
-            <button className="button ghost" onClick={() => { setOrder(null); setName(''); setEmail(''); setPhone(''); setAddress(''); setNotes(''); setPlan('pro'); setNameImprint(false); setPhoneImprint(false); setPenStamp(false); setKeychainStamp(false); setDiamondStamp(false); setModalOpen(false); }}>Place another order</button>
+            <button className="button ghost" onClick={() => { setOrder(null); setName(''); setPhone(''); setSignatureName(''); setAddress(''); setNotes(''); setPlan('pro'); setNameImprint(false); setPhoneImprint(false); setPenStamp(false); setKeychainStamp(false); setDiamondStamp(false); setModalOpen(false); }}>Place another order</button>
           </div>
           <details style={{marginTop:12}}>
             <summary className="small">View all local orders</summary>
@@ -232,7 +231,6 @@ function OrderForm() {
         <h3>Order your signature design</h3>
         <div className="form-row">
           <input ref={nameInputRef} type="text" placeholder="Full name" value={name} onChange={e => setName(e.target.value)} aria-label="Full name" />
-          <input type="email" placeholder="Email address" value={email} onChange={e => setEmail(e.target.value)} aria-label="Email address" />
         </div>
         <div className="form-row">
           <div style={{flex:1}}>
@@ -248,30 +246,44 @@ function OrderForm() {
 
           <div className="plan-options" role="radiogroup" aria-label="Select plan">
             <label className="plan-label">
+              <input type="radio" name="plan" value="pro" checked={plan === 'pro'} onChange={e => setPlan(e.target.value)} />
+              <div>
+                <div>Pro Plan — ₹799</div>
+                <div className="plan-help">6–8 designs • unlimited revisions • transparent PNG</div>
+              </div>
+            </label>
+
+            <label className="plan-label">
               <input type="radio" name="plan" value="basic" checked={plan === 'basic'} onChange={e => setPlan(e.target.value)} />
               <div>
-                <div>Basic — ₹399</div>
+                <div>Basic Plan — ₹399</div>
                 <div className="plan-help">4 designs • 2 revisions</div>
               </div>
             </label>
 
             <label className="plan-label">
-              <input type="radio" name="plan" value="pro" checked={plan === 'pro'} onChange={e => setPlan(e.target.value)} />
+              <input type="radio" name="plan" value="stamp-pro-combo" checked={plan === 'stamp-pro-combo' || plan === 'stamp'} onChange={e => setPlan(e.target.value)} />
               <div>
-                <div>Pro — ₹799</div>
-                <div className="plan-help">6–8 designs • unlimited revisions • transparent file</div>
+                <div>Stamp + Pro Combo — ₹999</div>
+                <div className="plan-help">Pro Signature + Custom Metallic Stamp Pen</div>
               </div>
             </label>
 
             <label className="plan-label">
-              <input type="radio" name="plan" value="stamp" checked={plan === 'stamp'} onChange={e => setPlan(e.target.value)} />
+              <input type="radio" name="plan" value="stamp-pen-only" checked={plan === 'stamp-pen-only'} onChange={e => setPlan(e.target.value)} />
               <div>
-                <div>Stamp + Pro — ₹999</div>
-                <div className="plan-help">Includes pen stamp</div>
+                <div>Stamp Pen Only — ₹500</div>
+                <div className="plan-help">2-in-1 Custom Metallic Stamp Pen Only</div>
               </div>
             </label>
           </div>
         </div>
+
+        {(plan === 'pro' || plan === 'basic' || plan === 'stamp-pro-combo' || plan === 'stamp') && (
+          <div className="form-row">
+            <input type="text" placeholder="Name for Design a Signature *" value={signatureName} onChange={e => setSignatureName(e.target.value)} aria-label="Name for Design a Signature" />
+          </div>
+        )}
 
         <div style={{marginTop:8, marginBottom:12}}>
           <h4 style={{margin:'6px 0'}}>Add-ons & stamp options</h4>
@@ -283,7 +295,7 @@ function OrderForm() {
               <input type="checkbox" checked={phoneImprint} onChange={e => setPhoneImprint(e.target.checked)} /> Use phone number for sign (no extra cost)
             </label>
             <label style={{display:'flex', alignItems:'center', gap:10}}>
-              <input type="checkbox" checked={penStamp} onChange={e => setPenStamp(e.target.checked)} /> Pen stamp — ₹400
+              <input type="checkbox" checked={penStamp} onChange={e => setPenStamp(e.target.checked)} /> Pen stamp — ₹500
             </label>
             <label style={{display:'flex', alignItems:'center', gap:10}}>
               <input type="checkbox" checked={keychainStamp} onChange={e => setKeychainStamp(e.target.checked)} /> Keychain stamp — ₹400
@@ -293,16 +305,18 @@ function OrderForm() {
             </label>
           </div>
         </div>
-        <div className="form-row">
-          <textarea placeholder="Address (for delivery) — optional" value={address} onChange={e => setAddress(e.target.value)} rows={2}></textarea>
-        </div>
+        {(plan === 'stamp-pro-combo' || plan === 'stamp' || plan === 'stamp-pen-only' || nameImprint || phoneImprint || penStamp || keychainStamp || diamondStamp) && (
+          <div className="form-row">
+            <textarea placeholder="Delivery Address (Flat/House No, Street, City, State, PIN Code) *" value={address} onChange={e => setAddress(e.target.value)} rows={2} required></textarea>
+          </div>
+        )}
         <div className="form-row">
           <textarea placeholder="Any special notes or style preferences" value={notes} onChange={e => setNotes(e.target.value)} rows={2}></textarea>
         </div>
 
         <div className="form-actions">
           <button type="submit" className="button primary" disabled={submitting || !otpVerified}>{submitting ? 'Placing order…' : 'Place Order'}</button>
-          <button type="button" className="button ghost" onClick={() => { setName(''); setEmail(''); setPhone(''); setAddress(''); setNotes(''); setPlan('pro'); setNameImprint(false); setPhoneImprint(false); setPenStamp(false); setKeychainStamp(false); setDiamondStamp(false); setOtpSent(false); setGeneratedOtp(''); setOtpInput(''); setOtpVerified(false); setOtpTimer(0); }}>Reset</button>
+          <button type="button" className="button ghost" onClick={() => { setName(''); setPhone(''); setAddress(''); setNotes(''); setPlan('pro'); setNameImprint(false); setPhoneImprint(false); setPenStamp(false); setKeychainStamp(false); setDiamondStamp(false); setOtpSent(false); setGeneratedOtp(''); setOtpInput(''); setOtpVerified(false); setOtpTimer(0); }}>Reset</button>
         </div>
 
         <div style={{marginTop:12}} className="small">This demo stores the order locally in your browser (localStorage). Integrate with a backend endpoint and an SMS provider to send OTPs in production.</div>
