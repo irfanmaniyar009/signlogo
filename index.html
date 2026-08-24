@@ -821,72 +821,6 @@
       background: #000;
     }
 
-    /* WHATSAPP CUSTOMIZATION GUIDE */
-    .customization-guide {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-      gap: 36px;
-      align-items: center;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 36px;
-      margin-bottom: 84px;
-    }
-
-    .guide-image-container {
-      background: #ffffff;
-      border-radius: var(--radius-md);
-      padding: 16px;
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    .guide-image-container img {
-      border-radius: 12px;
-      width: 100%;
-    }
-
-    .guide-content h3 {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text-bright);
-      margin-bottom: 16px;
-    }
-
-    .guide-content p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 20px;
-    }
-
-    .template-box {
-      background: var(--panel-card);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-sm);
-      padding: 18px 20px;
-      font-family: monospace;
-      font-size: 0.92rem;
-      color: var(--accent-light);
-      margin-bottom: 24px;
-      line-height: 1.8;
-      position: relative;
-    }
-
-    .copy-template-btn {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      padding: 4px 12px;
-      border-radius: 6px;
-      background: rgba(212, 156, 54, 0.2);
-      border: 1px solid var(--accent);
-      color: #fff;
-      font-size: 0.76rem;
-      cursor: pointer;
-      font-family: 'Inter', sans-serif;
-    }
-
     /* PLANS & PRICING */
     .plans {
       display: grid;
@@ -1439,9 +1373,6 @@
       .stamp-grid {
         grid-template-columns: 1fr;
       }
-      .customization-guide {
-        grid-template-columns: 1fr;
-      }
       .guarantee-section {
         grid-template-columns: 1fr;
       }
@@ -1557,7 +1488,7 @@
     <ul class="nav-links">
       <li><a href="#portfolio" onclick="openPortfolioModal(); return false;">Signature Portfolio</a></li>
       <li><a href="#stamp-pen">Stamp Pen</a></li>
-      <li><a href="#how-it-works">Process</a></li>
+      <li><a href="#how-it-works" onclick="openProcessModal(); return false;">Process</a></li>
       <li><a href="#demo-video">Video Demo</a></li>
       <li><a href="#plans">Pricing</a></li>
       <li>
@@ -1718,60 +1649,6 @@
       </div>
     </section>
 
-    <!-- HOW IT WORKS PROCESS SECTION -->
-    <section id="how-it-works" class="how-it-works-section">
-      <div class="section-header">
-        <span class="section-tag">Simple & Transparent</span>
-        <h2 class="section-title">How The Process Works</h2>
-        <p class="section-desc">From your order to drafting, revisions, and final doorstep delivery of your signature & stamp.</p>
-      </div>
-
-      <!-- Process Banner Image -->
-      <div class="process-banner-card" onclick="openLightbox('images/how does it work.png', 'Complete Custom Pen Stamp & Signature Design Workflow')">
-        <img src="images/how does it work.png" alt="Custom Pen Stamp & Signature Design Process Infographic">
-        <div class="process-banner-hint">🔍 Click to zoom full process chart</div>
-      </div>
-
-      <!-- Steps Breakdown -->
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-number">1</div>
-          <div class="step-title">Payment Successful</div>
-          <div class="step-desc">Choose your package and complete the payment on WhatsApp.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">2</div>
-          <div class="step-title">Order Confirmed</div>
-          <div class="step-desc">Send your name, profession, and any specific style preferences.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">3</div>
-          <div class="step-title">Design Drafting</div>
-          <div class="step-desc">Our master calligrapher creates 4 to 8 unique signature concepts in 3 days.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">4</div>
-          <div class="step-title">Share Samples</div>
-          <div class="step-desc">Receive high-res proof sheets directly via WhatsApp.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">5</div>
-          <div class="step-title">Select Favorite</div>
-          <div class="step-desc">Pick the design that best matches your personal aura and identity.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">6</div>
-          <div class="step-title">Unlimited Refinements</div>
-          <div class="step-desc">We refine loops, angles, and flourishes until you are 100% satisfied.</div>
-        </div>
-        <div class="step-card">
-          <div class="step-number">7</div>
-          <div class="step-title">Deliver Final Product</div>
-          <div class="step-desc">Receive transparent PNGs, practice sheet, and dispatched physical Stamp Pen.</div>
-        </div>
-      </div>
-    </section>
-
     <!-- VIDEO DEMO SECTION -->
     <section id="demo-video" class="video-section">
       <div class="section-header">
@@ -1786,34 +1663,6 @@
           <source src="videos/advertisement (1).mp4" type="video/mp4">
           Your browser does not support HTML5 video.
         </video>
-      </div>
-    </section>
-
-    <!-- WHATSAPP CUSTOMIZATION GUIDE -->
-    <section class="customization-guide">
-      <div class="guide-image-container" onclick="openLightbox('images/pen stamp5 copy.jpg', 'Pen Customization WhatsApp Format Guide')">
-        <img src="images/pen stamp5 copy.jpg" alt="WhatsApp customization instructions guide">
-      </div>
-
-      <div class="guide-content">
-        <span class="section-tag">Ordering Guide</span>
-        <h3>How To Customize Your Pen Stamp</h3>
-        <p>After connecting on WhatsApp, send us your text matter and color preferences in this simple format:</p>
-
-        <div class="template-box" id="template-text">
-MATTER: DR. ALISON ANTONY
-        MBBS, REG. NO: 123456
-PEN COLOR: BLACK BODY
-STAMP COLOR: VIOLET / BLUE / BLACK
-          <button class="copy-template-btn" onclick="copyTemplate()">Copy Text</button>
-        </div>
-
-        <p style="font-size:0.88rem; color:var(--muted);">We will generate proofs for your approval before engraving and assembling your stamp.</p>
-
-        <a href="#orders" onclick="openOrderModal('Stamp Only (₹500)'); return false;" class="button-whatsapp">
-          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.38 0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c.01 4.54-3.68 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.17 1.74 2.65 4.21 3.72.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29z"/></svg>
-          Send Format via WhatsApp
-        </a>
       </div>
     </section>
 
@@ -1990,7 +1839,7 @@ STAMP COLOR: VIOLET / BLUE / BLACK
       <div class="footer-links">
         <a href="#portfolio" onclick="openPortfolioModal(); return false;">Signature Portfolio</a>
         <a href="#stamp-pen">Stamp Pen</a>
-        <a href="#how-it-works">How It Works</a>
+        <a href="#how-it-works" onclick="openProcessModal(); return false;">How It Works</a>
         <a href="#plans">Plans</a>
         <a href="#orders" onclick="openOrderModal('Pro Plan (₹799)'); return false;" style="color:#25D366; font-weight:700;">Order on WhatsApp</a>
       </div>
@@ -2258,6 +2107,64 @@ STAMP COLOR: VIOLET / BLUE / BLACK
     </div>
   </div>
 
+  <!-- HOW IT WORKS PROCESS POPUP MODAL -->
+  <div id="processModal" class="modal-overlay" onclick="closeProcessModal(event)">
+    <div class="portfolio-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close-btn" onclick="closeProcessModal()">&times;</button>
+      
+      <div class="section-header" style="margin-bottom: 24px;">
+        <span class="section-tag">Simple & Transparent</span>
+        <h2 class="section-title">How The Process Works</h2>
+        <p class="section-desc">From your order to drafting, revisions, and final doorstep delivery of your signature & stamp.</p>
+      </div>
+
+      <!-- Process Banner Image -->
+      <div class="process-banner-card" onclick="openLightbox('images/how does it work.png', 'Complete Custom Pen Stamp & Signature Design Workflow')">
+        <img src="images/how does it work.png" alt="Custom Pen Stamp & Signature Design Process Infographic">
+        <div class="process-banner-hint">🔍 Click to zoom full process chart</div>
+      </div>
+
+      <!-- Steps Breakdown -->
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div class="step-title">Payment Successful</div>
+          <div class="step-desc">Choose your package and complete the payment on WhatsApp.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div class="step-title">Order Confirmed</div>
+          <div class="step-desc">Send your name, profession, and any specific style preferences.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div class="step-title">Design Drafting</div>
+          <div class="step-desc">Our master calligrapher creates 4 to 8 unique signature concepts in 3 days.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div class="step-title">Share Samples</div>
+          <div class="step-desc">Receive high-res proof sheets directly via WhatsApp.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">5</div>
+          <div class="step-title">Select Favorite</div>
+          <div class="step-desc">Pick the design that best matches your personal aura and identity.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">6</div>
+          <div class="step-title">Unlimited Refinements</div>
+          <div class="step-desc">We refine loops, angles, and flourishes until you are 100% satisfied.</div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">7</div>
+          <div class="step-title">Deliver Final Product</div>
+          <div class="step-desc">Receive transparent PNGs, practice sheet, and dispatched physical Stamp Pen.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- LIGHTBOX MODAL -->
   <div id="lightboxModal" class="modal-overlay" onclick="closeLightbox(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
@@ -2286,14 +2193,33 @@ STAMP COLOR: VIOLET / BLUE / BLACK
       }
     }
 
+    // Process Modal Handling
+    function openProcessModal() {
+      const modal = document.getElementById('processModal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeProcessModal(e) {
+      const modal = document.getElementById('processModal');
+      if (modal) {
+        modal.classList.remove('active');
+        checkAndRestoreScroll();
+      }
+    }
+
     // Helper to restore body scroll only when all modals are closed
     function checkAndRestoreScroll() {
       const lightbox = document.getElementById('lightboxModal');
       const portfolio = document.getElementById('portfolioModal');
       const order = document.getElementById('orderModal');
+      const process = document.getElementById('processModal');
       const isAnyActive = (lightbox && lightbox.classList.contains('active')) ||
                           (portfolio && portfolio.classList.contains('active')) ||
-                          (order && order.classList.contains('active'));
+                          (order && order.classList.contains('active')) ||
+                          (process && process.classList.contains('active'));
       if (!isAnyActive) {
         document.body.style.overflow = 'auto';
       }
@@ -2344,12 +2270,15 @@ STAMP COLOR: VIOLET / BLUE / BLACK
         const lightbox = document.getElementById('lightboxModal');
         const order = document.getElementById('orderModal');
         const portfolio = document.getElementById('portfolioModal');
+        const process = document.getElementById('processModal');
         if (lightbox && lightbox.classList.contains('active')) {
           closeLightbox();
         } else if (order && order.classList.contains('active')) {
           closeOrderModal();
         } else if (portfolio && portfolio.classList.contains('active')) {
           closePortfolioModal();
+        } else if (process && process.classList.contains('active')) {
+          closeProcessModal();
         }
       }
     });
@@ -2427,14 +2356,6 @@ STAMP COLOR: VIOLET / BLUE / BLACK
           }
         }
       }
-    }
-
-    // Copy customization template
-    function copyTemplate() {
-      const text = "MATTER: DR. ALISON ANTONY\nMBBS, REG. NO: 123456\nPEN COLOR: BLACK BODY\nSTAMP COLOR: VIOLET";
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Customization template copied to clipboard!");
-      });
     }
 
     // WhatsApp Direct Order Logic
