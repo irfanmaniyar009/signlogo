@@ -22,7 +22,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at 15% 10%, rgba(212, 156, 54, 0.14), transparent 40%),
@@ -30,6 +30,7 @@
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.6;
+      max-width: 100%;
       overflow-x: hidden;
       user-select: none;
     }
@@ -341,12 +342,13 @@
     /* STUDIO SECTION */
     .studio-grid {
       display: grid;
-      grid-template-columns: 400px 1fr;
+      grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
+      width: 100%;
     }
     @media (max-width: 960px) {
-      .studio-grid { grid-template-columns: 1fr; }
+      .studio-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .studio-preview { order: -1; }
     }
     .studio-controls {
@@ -357,7 +359,10 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
+      width: 100%;
     }
+    .field { min-width: 0; width: 100%; }
     .field label {
       display: flex;
       justify-content: space-between;
@@ -386,11 +391,13 @@
       height: 28px;
       cursor: pointer;
     }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .two-col > * { min-width: 0; }
     .sym-cat-bar {
       display: flex;
       gap: 6px;
       overflow-x: auto;
+      max-width: 100%;
       padding-bottom: 6px;
       margin: 8px 0;
       scrollbar-width: thin;
@@ -461,11 +468,13 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+      width: 100%;
     }
     .edit-toolbar {
       width: 100%;
@@ -479,7 +488,7 @@
     }
     .paper-sheet {
       width: 100%;
-      min-height: 300px;
+      min-height: 280px;
       border-radius: 16px;
       background: #ffffff;
       background-image: radial-gradient(#e4e4e7 1px, transparent 1px);
@@ -487,10 +496,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       position: relative;
       overflow: hidden;
       touch-action: none;
+    }
+    @media (max-width: 768px) {
+      .topbar .btn-wa { display: none; }
+      .studio-preview, .studio-controls { padding: 14px; border-radius: 18px; }
+      .paper-sheet { min-height: 210px; padding: 10px; }
+      .edit-toolbar { justify-content: center; text-align: center; }
     }
     #svgPreviewHost {
       width: 100%;
@@ -601,27 +616,6 @@
       border: none; background: rgba(255,255,255,0.1);
       color: #fff; font-size: 1.2rem;
     }
-    .samples-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
-    .sample-card {
-      background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .sample-card img { width: 100%; height: 150px; object-fit: cover; }
-    .sample-card .cap { padding: 10px; font-size: 0.78rem; display: flex; justify-content: space-between; }
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .filter-btn {
-      padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.12);
-      background: var(--panel); color: var(--muted); font-size: 0.76rem; font-weight: 600;
-    }
-    .filter-btn.active { background: var(--accent); color: #0c0906; border-color: var(--accent); }
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -1198,7 +1192,7 @@
         return false;
       }
       if (e.key === 'Escape') {
-        ['lightboxModal', 'orderModal', 'portfolioModal', 'processModal'].forEach(closeModal);
+        ['lightboxModal', 'orderModal', 'processModal'].forEach(closeModal);
       }
     });
 
@@ -1234,19 +1228,6 @@
 
     const SYMBOLS = Array.isArray(window.STAMP_SYMBOLS) ? window.STAMP_SYMBOLS : [
       { id: 'none', label: 'None', cat: 'All', kw: 'none', nodes: '' }
-    ];
-
-    const SAMPLES = [
-      { src: 'images/samples (1).jpeg', name: 'Concept #01', tag: 'Executive Flow', cat: 'executive' },
-      { src: 'images/samples (2).jpeg', name: 'Concept #02', tag: 'Artistic Loop', cat: 'artistic' },
-      { src: 'images/samples (3).jpeg', name: 'Concept #03', tag: 'Bold Classic', cat: 'executive' },
-      { src: 'images/samples (4).jpeg', name: 'Concept #04', tag: 'Modern Quick', cat: 'minimalist' },
-      { src: 'images/samples (5).jpeg', name: 'Concept #05', tag: 'Flourished', cat: 'artistic' },
-      { src: 'images/samples (6).jpeg', name: 'Concept #06', tag: 'Corporate', cat: 'executive' },
-      { src: 'images/samples (7).jpeg', name: 'Concept #07', tag: 'Minimalist', cat: 'minimalist' },
-      { src: 'images/samples (8).jpeg', name: 'Concept #08', tag: 'Medical / Pro', cat: 'executive' },
-      { src: 'images/samples (9).jpeg', name: 'Concept #09', tag: 'Dynamic Swash', cat: 'artistic' },
-      { src: 'images/samples (10).jpeg', name: 'Concept #10', tag: 'Emblem Style', cat: 'minimalist' }
     ];
 
     function initSymbolGrid() {
